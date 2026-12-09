@@ -1,17 +1,19 @@
 <!-- KALLE LLC / JACKSON KALLE :: MONOCHROME EDITORIAL PROFILE (2027 EDITION) -->
-<!-- Zero third-party runtime assets. All 26 animated SVG plates built from design/tokens.json -->
+<!-- Zero third-party runtime assets. All 30 animated bento glass SVG plates built from design/tokens.json -->
 
 <div align="center">
   <img src="./assets/hero-masthead.svg" width="100%" alt="Jackson Kalle, Systems Architect, Security and Digital Forensics Engineer, and Enterprise Automation Strategist at Kalle LLC" />
 </div>
 
-<p align="center">
-  <a href="https://kalle.llc"><code>kalle.llc</code></a> &nbsp;&middot;&nbsp;
-  <a href="https://github.com/jackkalle"><code>github.com/jackkalle</code></a> &nbsp;&middot;&nbsp;
-  <a href="mailto:work@kalle.llc"><code>work@kalle.llc</code></a> &nbsp;&middot;&nbsp;
-  <a href="./BRAND.md"><code>Brand Lock</code></a> &nbsp;&middot;&nbsp;
-  <a href="./design/tokens.json"><code>Tokens</code></a>
-</p>
+<br/>
+
+<div align="center">
+  <a href="https://kalle.llc"><img src="./assets/chip-website.svg" height="40" alt="Website: kalle.llc" /></a>
+  &nbsp;&nbsp;
+  <a href="https://github.com/jackkalle"><img src="./assets/chip-github.svg" height="40" alt="GitHub Profile: github.com/jackkalle" /></a>
+  &nbsp;&nbsp;
+  <a href="mailto:work@kalle.llc"><img src="./assets/chip-email.svg" height="40" alt="Work Email: work@kalle.llc" /></a>
+</div>
 
 <br/>
 
@@ -80,6 +82,10 @@ Organisations come to Kalle LLC to replace informal, person-dependent workflows 
 ## Selected work, initiatives, and solution areas
 
 Each initiative below reflects an active engineering area, product direction, or research focus. Exact maturity (`Concept`, `Research`, `Prototype`, `In Development`, or `Production`) is documented accurately inside each corresponding repository.
+
+<br/>
+
+<img src="./assets/portfolio-bento.svg" width="100%" alt="Asymmetric portfolio bento grid mapping Enterprise Operations, Mop Marine Operations Suite, Forensics and Audit Research, MedSynse Digital Health, and NAFDAS Fire Safety" />
 
 <br/>
 
@@ -263,7 +269,6 @@ Open to engineering conversations with organisations, founders, technical teams,
 | **Email** | [`work@kalle.llc`](mailto:work@kalle.llc) | Enterprise software, architecture, security, forensics, technical consulting |
 | **Website** | [`https://kalle.llc`](https://kalle.llc) | Kalle LLC governance, systems practice, and company overview |
 | **GitHub** | [`https://github.com/jackkalle`](https://github.com/jackkalle) | Public repositories, architecture specifications, and open tooling |
-| **Brand System** | [`BRAND.md`](./BRAND.md) | Locked monochrome design specification and [token manifest](./design/tokens.json) |
 
 <br/>
 

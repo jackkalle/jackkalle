@@ -12,7 +12,7 @@
         100% { transform: translateX(1200px); opacity: 0; }
       }
       @keyframes gridScan {
-        0% { transform: translateX(-120px); opacity: 0; }
+        0% { transform: translateX(-200px); opacity: 0; }
         10% { opacity: 1; }
         90% { opacity: 1; }
         100% { transform: translateX(1220px); opacity: 0; }
@@ -37,10 +37,10 @@
       .seal-radar { animation: radarSweep 12s linear infinite; }
       .top-sweep { animation: progressSweep 10.5s cubic-bezier(0.16,0.84,0.32,1) infinite; }
       .grid-beam { animation: gridScan 14s linear infinite; }
-      .hero-l1 { animation: lineRise 0.85s cubic-bezier(0.16,0.84,0.32,1) 0.05s both; }
-      .hero-l2 { animation: lineRise 0.85s cubic-bezier(0.16,0.84,0.32,1) 0.18s both; }
-      .hero-sub { animation: fadeSettle 0.8s cubic-bezier(0.16,0.84,0.32,1) 0.34s both; }
-      .hero-cta { animation: fadeSettle 0.8s cubic-bezier(0.16,0.84,0.32,1) 0.48s both; }
+      .hero-l1 { animation: lineRise 0.9s cubic-bezier(0.16,1,0.3,1) 0.70s both; }
+      .hero-l2 { animation: lineRise 0.9s cubic-bezier(0.16,1,0.3,1) 0.82s both; }
+      .hero-sub { animation: fadeSettle 0.9s cubic-bezier(0.16,1,0.3,1) 0.98s both; }
+      .hero-cta { animation: fadeSettle 0.9s cubic-bezier(0.16,1,0.3,1) 1.12s both; }
       .xh-a { animation: xhairBreathe 6s ease-in-out infinite; }
       .xh-b { animation: xhairBreathe 6s ease-in-out 3s infinite; }
       .stat-tick { animation: statCycle 10s cubic-bezier(0.16,0.84,0.32,1) infinite; }
@@ -58,6 +58,25 @@
         .top-sweep, .grid-beam { opacity: 0 !important; }
         .stat-tick { opacity: 0.35 !important; }
       }
+    
+      @keyframes plateIn { 0% { opacity: 0; transform: translateY(7px); } 100% { opacity: 1; transform: translateY(0px); } }
+      @keyframes skelOut { 0%, 44% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes skelShine { 0% { transform: translateX(0px) skewX(-20deg); } 100% { transform: translateX(1580px) skewX(-20deg); } }
+      .plate-in { animation: plateIn 0.88s cubic-bezier(0.16,1,0.3,1) 0.36s both; }
+      .skel { opacity: 0; animation: skelOut 1.18s cubic-bezier(0.16,1,0.3,1) both; pointer-events: none; }
+      .skel-shine { animation: skelShine 1.05s cubic-bezier(0.16,1,0.3,1) both; }
+
+      @keyframes glassReflect {
+        0%, 62% { transform: translateX(-403px) skewX(-24deg); opacity: 0; }
+        68% { opacity: 1; }
+        92% { opacity: 1; }
+        100% { transform: translateX(1834px) skewX(-24deg); opacity: 0; }
+      }
+      .glass-sheen { animation: glassReflect 9.5s cubic-bezier(0.16,1,0.3,1) 1.2s infinite; pointer-events: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .skel, .glass-sheen { display: none !important; }
+        .plate-in { animation: none !important; opacity: 1 !important; transform: none !important; }
+      }
     </style>
     <radialGradient id="gridMaskGrad" cx="50%" cy="38%" r="62%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
@@ -66,14 +85,14 @@
     </radialGradient>
     <linearGradient id="beamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#F4F1E9" stop-opacity="0"/>
-      <stop offset="70%" stop-color="#F4F1E9" stop-opacity="0.04"/>
-      <stop offset="100%" stop-color="#F4F1E9" stop-opacity="0.12"/>
+      <stop offset="50%" stop-color="#F4F1E9" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#F4F1E9" stop-opacity="0"/>
     </linearGradient>
     <mask id="gridMask">
       <rect x="0" y="50" width="1200" height="308" fill="url(#gridMaskGrad)"/>
     </mask>
     <clipPath id="heroClip">
-      <rect x="1" y="1" width="1198" height="470" rx="2"/>
+      <rect x="1" y="1" width="1198" height="470" rx="18"/>
     </clipPath>
     <clipPath id="lineClip1">
       <rect x="40" y="116" width="840" height="66"/>
@@ -81,9 +100,52 @@
     <clipPath id="lineClip2">
       <rect x="40" y="176" width="840" height="68"/>
     </clipPath>
+  
+    <filter id="filmNoise" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <filter id="plateFeather" filterUnits="userSpaceOnUse" x="-16" y="-16" width="1232" height="504">
+      <feGaussianBlur stdDeviation="2.4"/>
+    </filter>
+    <mask id="plateMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="472">
+      <rect x="3.0" y="3.0" width="1194.0" height="466.0" rx="18" fill="#ffffff" filter="url(#plateFeather)"/>
+    </mask>
+    <linearGradient id="plateEdge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F4F1E9" stop-opacity="0.26"/>
+      <stop offset="18%" stop-color="#4B4A47" stop-opacity="0.85"/>
+      <stop offset="70%" stop-color="#282826" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#1B1B19" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="topSpecular" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F4F1E9" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#F4F1E9" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#F4F1E9" stop-opacity="0.34"/>
+      <stop offset="78%" stop-color="#F4F1E9" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#F4F1E9" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="glassGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F4F1E9" stop-opacity="0"/>
+      <stop offset="38%" stop-color="#F4F1E9" stop-opacity="0.035"/>
+      <stop offset="50%" stop-color="#F4F1E9" stop-opacity="0.085"/>
+      <stop offset="62%" stop-color="#F4F1E9" stop-opacity="0.035"/>
+      <stop offset="100%" stop-color="#F4F1E9" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="skelGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F4F1E9" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#F4F1E9" stop-opacity="0.075"/>
+      <stop offset="55%" stop-color="#F4F1E9" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#F4F1E9" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="edgeFadeBot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0A0A09" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0A0A09" stop-opacity="0.55"/>
+    </linearGradient>
   </defs>
+  <g mask="url(#plateMask)">
+  <g class="plate-in">
 
-  <rect x="0.5" y="0.5" width="1199" height="471" rx="2" fill="#0A0A09" stroke="#282826" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="1199" height="471" rx="8" fill="#0A0A09"/>
 
   <g clip-path="url(#heroClip)">
     <!-- Architectural Grid + Sweeping Coordinate Beam -->
@@ -91,24 +153,25 @@
       <line x1="150.0" y1="50" x2="150.0" y2="358"/><line x1="300.0" y1="50" x2="300.0" y2="358"/><line x1="450.0" y1="50" x2="450.0" y2="358"/><line x1="600.0" y1="50" x2="600.0" y2="358"/><line x1="750.0" y1="50" x2="750.0" y2="358"/><line x1="900.0" y1="50" x2="900.0" y2="358"/><line x1="1050.0" y1="50" x2="1050.0" y2="358"/><line x1="0" y1="127.0" x2="1200" y2="127.0"/><line x1="0" y1="204.0" x2="1200" y2="204.0"/><line x1="0" y1="281.0" x2="1200" y2="281.0"/>
     </g>
     <text x="154.0" y="63" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="8" fill="#444340" opacity="0.6">01</text><text x="304.0" y="63" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="8" fill="#444340" opacity="0.6">02</text><text x="454.0" y="63" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="8" fill="#444340" opacity="0.6">03</text><text x="604.0" y="63" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="8" fill="#444340" opacity="0.6">04</text><text x="754.0" y="63" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="8" fill="#444340" opacity="0.6">05</text><text x="904.0" y="63" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="8" fill="#444340" opacity="0.6">06</text><text x="1054.0" y="63" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="8" fill="#444340" opacity="0.6">07</text>
-    <rect x="0" y="50" width="96" height="308" fill="url(#beamGrad)" class="grid-beam"/>
+    <rect x="0" y="50" width="180" height="308" fill="url(#beamGrad)" class="grid-beam"/>
 
     <!-- Topbar / Governance Nav Stamp -->
     <rect x="1" y="1" width="1198" height="48" fill="#111110"/>
     <line x1="0" y1="49" x2="1200" y2="49" stroke="#1B1B19" stroke-width="1"/>
     <rect x="0" y="48.5" width="144" height="1.5" fill="#F4F1E9" class="top-sweep"/>
 
-    <text x="44" y="30" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" font-weight="600" fill="#F4F1E9" letter-spacing="0.4">KALLE LLC<tspan dx="12" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="400" fill="#73726D" letter-spacing="1.5">SYSTEMS ARCHITECTURE</tspan></text>
+    <g><rect x="44.0" y="13.5" width="22.0" height="22.0" rx="6" fill="#191916" stroke="#4B4A47" stroke-width="1"/><line x1="48.0" y1="14.7" x2="62.0" y2="14.7" stroke="#F4F1E9" stroke-width="0.7" opacity="0.24"/><line x1="48.0" y1="31.0" x2="62.0" y2="31.0" stroke="#282826" stroke-width="1"/><text x="55.0" y="27.1" text-anchor="middle" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="8.8" font-weight="600" fill="#F4F1E9" letter-spacing="0.4">JK</text></g>
+    <text x="78" y="29" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" font-weight="600" fill="#F4F1E9" letter-spacing="0.4">KALLE LLC<tspan dx="12" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="400" fill="#73726D" letter-spacing="1.5">SYSTEMS ARCHITECTURE</tspan></text>
 
     <circle cx="784" cy="25.5" r="3" fill="#F4F1E9" class="status-dot"/>
     <text x="795" y="29.5" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#73726D" letter-spacing="1.2">ACTIVE</text>
     <text x="1156" y="29.5" text-anchor="end" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#73726D" letter-spacing="1.0">2027 EDITION  ·  AFRICA / LAGOS · WAT</text>
 
     <!-- Corner Crosshairs -->
-    <g stroke="#73726D" stroke-width="1" opacity="0.55" class="xh-a"><line x1="12.0" y1="68.0" x2="24.0" y2="68.0"/><line x1="18.0" y1="62.0" x2="18.0" y2="74.0"/></g>
-    <g stroke="#73726D" stroke-width="1" opacity="0.55" class="xh-b"><line x1="1176.0" y1="68.0" x2="1188.0" y2="68.0"/><line x1="1182.0" y1="62.0" x2="1182.0" y2="74.0"/></g>
-    <g stroke="#73726D" stroke-width="1" opacity="0.55" class="xh-b"><line x1="12.0" y1="340.0" x2="24.0" y2="340.0"/><line x1="18.0" y1="334.0" x2="18.0" y2="346.0"/></g>
-    <g stroke="#73726D" stroke-width="1" opacity="0.55" class="xh-a"><line x1="1176.0" y1="340.0" x2="1188.0" y2="340.0"/><line x1="1182.0" y1="334.0" x2="1182.0" y2="346.0"/></g>
+    <g stroke="#73726D" stroke-width="1" opacity="0.55" class="xh-a"><line x1="16.0" y1="68.0" x2="28.0" y2="68.0"/><line x1="22.0" y1="62.0" x2="22.0" y2="74.0"/></g>
+    <g stroke="#73726D" stroke-width="1" opacity="0.55" class="xh-b"><line x1="1172.0" y1="68.0" x2="1184.0" y2="68.0"/><line x1="1178.0" y1="62.0" x2="1178.0" y2="74.0"/></g>
+    <g stroke="#73726D" stroke-width="1" opacity="0.55" class="xh-b"><line x1="16.0" y1="340.0" x2="28.0" y2="340.0"/><line x1="22.0" y1="334.0" x2="22.0" y2="346.0"/></g>
+    <g stroke="#73726D" stroke-width="1" opacity="0.55" class="xh-a"><line x1="1172.0" y1="340.0" x2="1184.0" y2="340.0"/><line x1="1178.0" y1="334.0" x2="1178.0" y2="346.0"/></g>
 
     <!-- Choreographed Editorial Headline Block -->
     <text x="44" y="104" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#73726D" letter-spacing="1.9">SYSTEMS ARCHITECT  ·  SECURITY &amp; DIGITAL FORENSICS  ·  ENTERPRISE AUTOMATION</text>
@@ -126,9 +189,9 @@
     </g>
 
     <g class="hero-cta">
-      <rect x="44" y="314" width="188" height="28" rx="2" fill="#F4F1E9"/>
+      <rect x="44" y="314" width="188" height="28" rx="8" fill="#F4F1E9"/>
       <text x="138" y="332" text-anchor="middle" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="500" fill="#0A0A09" letter-spacing="1.3">KALLE.LLC · NIGERIA</text>
-      <rect x="244" y="314" width="332" height="28" rx="2" fill="none" stroke="#4B4A47" stroke-width="1"/>
+      <rect x="244" y="314" width="332" height="28" rx="8" fill="none" stroke="#4B4A47" stroke-width="1"/>
       <text x="410" y="332" text-anchor="middle" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#AEACA6" letter-spacing="1.15">ACCOUNTABILITY · SECURITY · FORENSICS · AI</text>
     </g>
 
@@ -149,8 +212,13 @@
     <text x="1036.0" y="217.0" text-anchor="middle" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="8.5" fill="#73726D" letter-spacing="1.6">KALLE LLC</text>
   </g>
 
-    <!-- Bottom 4-Column Hairline Stats Strip -->
-    <line x1="0" y1="358" x2="1200" y2="358" stroke="#1B1B19" stroke-width="1"/>
-    <rect x="44" y="358" width="32" height="1.5" fill="#F4F1E9" class="stat-tick st-0"/><text x="44" y="405" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="30" font-weight="400" fill="#F4F1E9" letter-spacing="-0.6">06</text><text x="44" y="428" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#73726D" letter-spacing="1.4">PRACTICE PILLARS</text><text x="44" y="447" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#444340">Accountability to Practical AI</text><line x1="300" y1="358" x2="300" y2="472" stroke="#1B1B19" stroke-width="1"/><rect x="344" y="358" width="32" height="1.5" fill="#F4F1E9" class="stat-tick st-1"/><text x="344" y="405" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="30" font-weight="400" fill="#F4F1E9" letter-spacing="-0.6">07</text><text x="344" y="428" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#73726D" letter-spacing="1.4">DELIVERY GATES</text><text x="344" y="447" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#444340">Discovery to Continuous Evidence</text><line x1="600" y1="358" x2="600" y2="472" stroke="#1B1B19" stroke-width="1"/><rect x="644" y="358" width="32" height="1.5" fill="#F4F1E9" class="stat-tick st-2"/><text x="644" y="405" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="30" font-weight="400" fill="#F4F1E9" letter-spacing="-0.6">08</text><text x="644" y="428" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#73726D" letter-spacing="1.4">CORE PRINCIPLES</text><text x="644" y="447" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#444340">Security &amp; Auditability by Design</text><line x1="900" y1="358" x2="900" y2="472" stroke="#1B1B19" stroke-width="1"/><rect x="944" y="358" width="32" height="1.5" fill="#F4F1E9" class="stat-tick st-3"/><text x="944" y="405" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="30" font-weight="400" fill="#F4F1E9" letter-spacing="-0.6">137</text><text x="944" y="428" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#73726D" letter-spacing="1.4">PUBLIC REPOSITORIES</text><text x="944" y="447" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#444340">Live GitHub Record · WAT</text>
+    <!-- Bottom 4-Column Bento Stats Strip -->
+    <rect x="11.0" y="363.0" width="278.0" height="98.0" rx="12" fill="#111110" stroke="#282826" stroke-width="1"/><line x1="23.0" y1="363.8" x2="277.0" y2="363.8" stroke="#F4F1E9" stroke-width="0.75" opacity="0.14"/><rect x="34" y="363.2" width="36" height="1.5" rx="0.75" fill="#F4F1E9" class="stat-tick st-0"/><text x="34" y="405" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="29" font-weight="400" fill="#F4F1E9" letter-spacing="-0.6">06</text><text x="34" y="427" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="9.5" fill="#73726D" letter-spacing="1.35">PRACTICE PILLARS</text><text x="34" y="445" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="#444340">Accountability to Practical AI</text><rect x="311.0" y="363.0" width="278.0" height="98.0" rx="12" fill="#111110" stroke="#282826" stroke-width="1"/><line x1="323.0" y1="363.8" x2="577.0" y2="363.8" stroke="#F4F1E9" stroke-width="0.75" opacity="0.14"/><rect x="334" y="363.2" width="36" height="1.5" rx="0.75" fill="#F4F1E9" class="stat-tick st-1"/><text x="334" y="405" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="29" font-weight="400" fill="#F4F1E9" letter-spacing="-0.6">07</text><text x="334" y="427" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="9.5" fill="#73726D" letter-spacing="1.35">DELIVERY GATES</text><text x="334" y="445" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="#444340">Discovery to Continuous Evidence</text><rect x="611.0" y="363.0" width="278.0" height="98.0" rx="12" fill="#111110" stroke="#282826" stroke-width="1"/><line x1="623.0" y1="363.8" x2="877.0" y2="363.8" stroke="#F4F1E9" stroke-width="0.75" opacity="0.14"/><rect x="634" y="363.2" width="36" height="1.5" rx="0.75" fill="#F4F1E9" class="stat-tick st-2"/><text x="634" y="405" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="29" font-weight="400" fill="#F4F1E9" letter-spacing="-0.6">08</text><text x="634" y="427" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="9.5" fill="#73726D" letter-spacing="1.35">CORE PRINCIPLES</text><text x="634" y="445" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="#444340">Security &amp; Auditability by Design</text><rect x="911.0" y="363.0" width="278.0" height="98.0" rx="12" fill="#111110" stroke="#282826" stroke-width="1"/><line x1="923.0" y1="363.8" x2="1177.0" y2="363.8" stroke="#F4F1E9" stroke-width="0.75" opacity="0.14"/><rect x="934" y="363.2" width="36" height="1.5" rx="0.75" fill="#F4F1E9" class="stat-tick st-3"/><text x="934" y="405" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="29" font-weight="400" fill="#F4F1E9" letter-spacing="-0.6">137</text><text x="934" y="427" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="9.5" fill="#73726D" letter-spacing="1.35">PUBLIC REPOSITORIES</text><text x="934" y="445" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="#444340">Live GitHub Record · WAT</text>
+  </g>
+  </g>
+  <rect x="0" y="0" width="1200" height="472" filter="url(#filmNoise)" opacity="0.045"/>
+  <rect x="0" y="0" width="288" height="472" fill="url(#glassGrad)" class="glass-sheen"/>
+  <g class="skel"><rect x="0" y="0" width="1200" height="472" fill="#0A0A09"/><rect x="36" y="103.8" width="288.0" height="10" rx="5" fill="#111110"/><rect x="36" y="129.8" width="528.0" height="9" rx="4.5" fill="#111110"/><rect x="36" y="149.8" width="408.0" height="9" rx="4.5" fill="#111110"/><rect x="672.0" y="85.0" width="456.0" height="292.6" rx="14" fill="#111110"/><rect x="-320" y="0" width="320" height="472" fill="url(#skelGlow)" class="skel-shine"/></g>
+  <rect x="4.5" y="4.5" width="1191.0" height="463.0" rx="16.5" fill="none" stroke="url(#plateEdge)" stroke-width="1"/><line x1="21.0" y1="5.0" x2="1179.0" y2="5.0" stroke="url(#topSpecular)" stroke-width="1"/>
   </g>
 </svg>

@@ -18,6 +18,7 @@ import html
 import json
 import math
 from pathlib import Path
+import re
 import textwrap
 import xml.etree.ElementTree as ET
 
@@ -201,6 +202,378 @@ def animated_arrow_h(x1: float, x2: float, y: float, cls: str = "pkt-h") -> str:
 
 
 # ---------------------------------------------------------------------------
+# 00. PLATE FINISHING: ROUNDED BENTO EDGES, FEATHERED BLEND, SKELETON REVEAL
+# Motion timing follows gsap-skills conventions translated to CSS, because
+# GitHub strips <script> from READMEs: expo.out = cubic-bezier(0.16,1,0.3,1),
+# 0.9s entrances, short staggers, reduced-motion fallbacks to the final state.
+# ---------------------------------------------------------------------------
+EXPO_OUT = "cubic-bezier(0.16,1,0.3,1)"
+
+GH_MARK = (
+    "M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49"
+    "-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82"
+    ".72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15"
+    "-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82"
+    " 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48"
+    " 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
+)
+
+
+def bento(
+    x: float,
+    y: float,
+    w: float,
+    h: float,
+    fill: str = BG2,
+    gap: float = 6.0,
+    r: float = 14.0,
+    stroke: str = LINE,
+    specular: bool = True,
+) -> str:
+    """Inset rounded bento cell: uniform gutters, curved corners, hairline stroke, specular top lip."""
+    bx, by, bw, bh = x + gap, y + gap, w - 2 * gap, h - 2 * gap
+    lip = ""
+    if specular and bw > 48:
+        lip = (
+            f'<line x1="{bx + r:.1f}" y1="{by + 0.75:.1f}" x2="{bx + bw - r:.1f}" y2="{by + 0.75:.1f}" '
+            f'stroke="{INK}" stroke-width="0.75" opacity="0.14"/>'
+        )
+    return (
+        f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{bh:.1f}" '
+        f'rx="{r:.0f}" fill="{fill}" stroke="{stroke}" stroke-width="1"/>'
+        f"{lip}"
+    )
+
+
+def micro_sig(x: float, y: float, tag: str = "JK // 27") -> str:
+    """Micro brand signature mark: hairline registration pill + JK mono stamp."""
+    pw = max(52, int(len(tag) * 5.6 + 14))
+    return (
+        f'<g opacity="0.72">'
+        f'<rect x="{x - pw:.1f}" y="{y - 11:.1f}" width="{pw}" height="15" rx="7.5" fill="{BG}" stroke="{LINE}" stroke-width="0.8"/>'
+        f'<text x="{x - pw / 2.0:.1f}" y="{y - 1:.1f}" text-anchor="middle" font-family="{esc(FONT_MONO)}" '
+        f'font-size="7.5" fill="{INK45}" letter-spacing="1.0">{esc(tag)}</text></g>'
+    )
+
+
+def monogram(x: float, y: float, s: float = 22.0) -> str:
+    """Kalle LLC brand signature mark: JK monogram in a rounded registration tile."""
+    return (
+        f'<g><rect x="{x:.1f}" y="{y:.1f}" width="{s:.1f}" height="{s:.1f}" rx="6" fill="{BG3}" stroke="{LINE_STRONG}" stroke-width="1"/>'
+        f'<line x1="{x + 4:.1f}" y1="{y + 1.2:.1f}" x2="{x + s - 4:.1f}" y2="{y + 1.2:.1f}" stroke="{INK}" stroke-width="0.7" opacity="0.24"/>'
+        f'<line x1="{x + 4:.1f}" y1="{y + s - 4.5:.1f}" x2="{x + s - 4:.1f}" y2="{y + s - 4.5:.1f}" stroke="{LINE}" stroke-width="1"/>'
+        f'<text x="{x + s / 2:.1f}" y="{y + s / 2 + 2.6:.1f}" text-anchor="middle" font-family="{esc(FONT_MONO)}" '
+        f'font-size="{s * 0.40:.1f}" font-weight="600" fill="{INK}" letter-spacing="0.4">JK</text></g>'
+    )
+
+
+def finalize(svg: str, frame: bool = True, skeleton_mode: bool = True, glass_delay: float = 2.4) -> str:
+    """Apply smooth feathered bento edges, procedural film noise, diagonal glass reflection, and skeleton reveal."""
+    m = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', svg)
+    w, h = float(m.group(1)), float(m.group(2))
+    is_chip = h <= 48 and w < 400
+    r = 22.0 if is_chip else (18.0 if h >= 140 else (14.0 if h >= 60 else 12.0))
+    inset = 2.0 if is_chip else 3.0
+    blur_sd = 0.8 if is_chip else 2.4
+
+    # Remove legacy sharp outer stroke; gradient feathered glass frame replaces it
+    svg = re.sub(
+        r'(<rect x="0\.5" y="0\.5"[^>]*?) stroke="#[0-9A-Fa-f]{6}" stroke-width="1"/>',
+        r"\1/>",
+        svg,
+        count=1,
+    )
+    # Soften every internal sharp corner to curved bento geometry
+    svg = svg.replace('rx="2"', 'rx="8"')
+
+    sheen_w = max(140.0, w * 0.24)
+    sheen_travel = w + sheen_w * 2.2
+    glass_dur = 9.5 if w >= 900 else 7.8
+
+    skel_css = ""
+    if skeleton_mode:
+        skel_css = f"""
+      @keyframes plateIn {{ 0% {{ opacity: 0; transform: translateY(7px); }} 100% {{ opacity: 1; transform: translateY(0px); }} }}
+      @keyframes skelOut {{ 0%, 44% {{ opacity: 1; }} 100% {{ opacity: 0; }} }}
+      @keyframes skelShine {{ 0% {{ transform: translateX(0px) skewX(-20deg); }} 100% {{ transform: translateX({w + 380:.0f}px) skewX(-20deg); }} }}
+      .plate-in {{ animation: plateIn 0.88s {EXPO_OUT} 0.36s both; }}
+      .skel {{ opacity: 0; animation: skelOut 1.18s {EXPO_OUT} both; pointer-events: none; }}
+      .skel-shine {{ animation: skelShine 1.05s {EXPO_OUT} both; }}
+"""
+    else:
+        skel_css = f"""
+      @keyframes plateIn {{ 0% {{ opacity: 0; transform: translateY(4px); }} 100% {{ opacity: 1; transform: translateY(0px); }} }}
+      .plate-in {{ animation: plateIn 0.65s {EXPO_OUT} 0.08s both; }}
+"""
+
+    css = f"""{skel_css}
+      @keyframes glassReflect {{
+        0%, 62% {{ transform: translateX(-{sheen_w * 1.4:.0f}px) skewX(-24deg); opacity: 0; }}
+        68% {{ opacity: 1; }}
+        92% {{ opacity: 1; }}
+        100% {{ transform: translateX({sheen_travel:.0f}px) skewX(-24deg); opacity: 0; }}
+      }}
+      .glass-sheen {{ animation: glassReflect {glass_dur:.1f}s {EXPO_OUT} {glass_delay:.1f}s infinite; pointer-events: none; }}
+      @media (prefers-reduced-motion: reduce) {{
+        .skel, .glass-sheen {{ display: none !important; }}
+        .plate-in {{ animation: none !important; opacity: 1 !important; transform: none !important; }}
+      }}
+    """
+    svg = svg.replace("</style>", css + "</style>", 1)
+
+    noise_defs = ""
+    noise_rect = ""
+    if not is_chip:
+        noise_defs = f"""
+    <filter id="filmNoise" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>"""
+        noise_rect = f'<rect x="0" y="0" width="{w:.0f}" height="{h:.0f}" filter="url(#filmNoise)" opacity="0.045"/>'
+
+    defs = f"""{noise_defs}
+    <filter id="plateFeather" filterUnits="userSpaceOnUse" x="-16" y="-16" width="{w + 32:.0f}" height="{h + 32:.0f}">
+      <feGaussianBlur stdDeviation="{blur_sd:.1f}"/>
+    </filter>
+    <mask id="plateMask" maskUnits="userSpaceOnUse" x="0" y="0" width="{w:.0f}" height="{h:.0f}">
+      <rect x="{inset}" y="{inset}" width="{w - 2 * inset:.1f}" height="{h - 2 * inset:.1f}" rx="{r:.0f}" fill="#ffffff" filter="url(#plateFeather)"/>
+    </mask>
+    <linearGradient id="plateEdge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="{INK}" stop-opacity="0.26"/>
+      <stop offset="18%" stop-color="{LINE_STRONG}" stop-opacity="0.85"/>
+      <stop offset="70%" stop-color="{LINE}" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="{LINE_SOFT}" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="topSpecular" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{INK}" stop-opacity="0"/>
+      <stop offset="22%" stop-color="{INK}" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="{INK}" stop-opacity="0.34"/>
+      <stop offset="78%" stop-color="{INK}" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="{INK}" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="glassGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{INK}" stop-opacity="0"/>
+      <stop offset="38%" stop-color="{INK}" stop-opacity="0.035"/>
+      <stop offset="50%" stop-color="{INK}" stop-opacity="0.085"/>
+      <stop offset="62%" stop-color="{INK}" stop-opacity="0.035"/>
+      <stop offset="100%" stop-color="{INK}" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="skelGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{INK}" stop-opacity="0"/>
+      <stop offset="45%" stop-color="{INK}" stop-opacity="0.075"/>
+      <stop offset="55%" stop-color="{INK}" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="{INK}" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="edgeFadeBot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="{BG}" stop-opacity="0"/>
+      <stop offset="100%" stop-color="{BG}" stop-opacity="0.55"/>
+    </linearGradient>
+  """
+    svg = svg.replace("</defs>", defs + "</defs>\n  <g mask=\"url(#plateMask)\">\n  <g class=\"plate-in\">", 1)
+
+    skeleton = ""
+    if skeleton_mode:
+        bars = ""
+        if h >= 140:
+            y0 = h * 0.22
+            bars = (
+                f'<rect x="36" y="{y0:.1f}" width="{w * 0.24:.1f}" height="10" rx="5" fill="{BG2}"/>'
+                f'<rect x="36" y="{y0 + 26:.1f}" width="{w * 0.44:.1f}" height="9" rx="4.5" fill="{BG2}"/>'
+                f'<rect x="36" y="{y0 + 46:.1f}" width="{w * 0.34:.1f}" height="9" rx="4.5" fill="{BG2}"/>'
+                f'<rect x="{w * 0.56:.1f}" y="{h * 0.18:.1f}" width="{w * 0.38:.1f}" height="{h * 0.62:.1f}" rx="14" fill="{BG2}"/>'
+            )
+        elif h >= 36:
+            bars = f'<rect x="28" y="{h / 2 - 4:.1f}" width="{w * 0.36:.1f}" height="8" rx="4" fill="{BG2}"/>'
+        skeleton = (
+            f'<g class="skel"><rect x="0" y="0" width="{w:.0f}" height="{h:.0f}" fill="{BG}"/>{bars}'
+            f'<rect x="-320" y="0" width="320" height="{h:.0f}" fill="url(#skelGlow)" class="skel-shine"/></g>'
+        )
+
+    glass_sheen = f'<rect x="0" y="0" width="{sheen_w:.0f}" height="{h:.0f}" fill="url(#glassGrad)" class="glass-sheen"/>'
+    frame_svg = ""
+    if frame:
+        fx = inset + 1.5
+        fw = w - 2 * fx
+        fh = h - 2 * fx
+        fr = max(6.0, r - 1.5)
+        frame_svg = (
+            f'<rect x="{fx:.1f}" y="{fx:.1f}" width="{fw:.1f}" height="{fh:.1f}" rx="{fr:.1f}" '
+            f'fill="none" stroke="url(#plateEdge)" stroke-width="1"/>'
+            f'<line x1="{fx + fr:.1f}" y1="{fx + 0.5:.1f}" x2="{fx + fw - fr:.1f}" y2="{fx + 0.5:.1f}" '
+            f'stroke="url(#topSpecular)" stroke-width="1"/>'
+        )
+    idx = svg.rfind("</svg>")
+    return (
+        svg[:idx]
+        + f"  </g>\n  {noise_rect}\n  {glass_sheen}\n  {skeleton}\n  {frame_svg}\n  </g>\n</svg>\n"
+    )
+
+
+def chip_width(label: str) -> int:
+    return int(round(52 + len(label) * 7.4 + 42))
+
+
+def build_link_chip(kind: str, label: str, slug: str, delay: float) -> str:
+    """Clickable monochrome glass contact chip with crisp vector icon, mono label, and outbound arrow."""
+    w, h = chip_width(label), 44
+    cx, cy = 24.0, 22.0
+    if kind == "github":
+        icon = f'<g transform="translate({cx - 8:.1f},{cy - 8:.1f})"><path d="{GH_MARK}" fill="{INK}"/></g>'
+    else:
+        icon = icon_svg(kind, cx - 8, cy - 8, 16, INK)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{esc(label)}">
+  <defs>
+    <style>
+      @keyframes chipSweep_{slug} {{
+        0% {{ transform: translateX(-48px); opacity: 0; }}
+        15% {{ opacity: 0.9; }}
+        85% {{ opacity: 0.9; }}
+        100% {{ transform: translateX({w + 8}px); opacity: 0; }}
+      }}
+      .sweep-{slug} {{ animation: chipSweep_{slug} 7.2s {EXPO_OUT} {delay:.1f}s infinite; }}
+      @media (prefers-reduced-motion: reduce) {{
+        .sweep-{slug} {{ animation: none !important; opacity: 0; }}
+      }}
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="22" fill="{BG}" stroke="{LINE}" stroke-width="1"/>
+  <rect x="0" y="3.2" width="44" height="1.1" fill="{INK}" class="sweep-{slug}"/>
+  <circle cx="{cx}" cy="{cy}" r="13.5" fill="{BG2}" stroke="{LINE_STRONG}" stroke-width="1"/>
+  {icon}
+  <text x="48" y="26.2" font-family="{esc(FONT_MONO)}" font-size="11.8" fill="{INK}" letter-spacing="0.3">{esc(label)}</text>
+  <path d="M {w - 27} 26.5 L {w - 19} 18.5 M {w - 25} 18.5 H {w - 19} V 24.5" fill="none" stroke="{INK45}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+"""
+
+
+def build_portfolio_bento() -> str:
+    """Asymmetric 5-tile portfolio bento grid (7/5 top row + 5/3.5/3.5 bottom row) with micro brand signatures."""
+    w, h = 1200, 412
+    # Header bar y=0..46, Row 1 y=52..224 (h=172), Row 2 y=224..398 (h=174)
+    # Row 1: Tile 1 (x=10..700, w=690), Tile 2 (x=700..1190, w=490)
+    # Row 2: Tile 3 (x=10..500, w=490), Tile 4 (x=500..845, w=345), Tile 5 (x=845..1190, w=345)
+
+    # Mini sparkline bars for Tile 1 (Enterprise Ops)
+    spark_heights = [16, 24, 19, 32, 28, 38, 34, 44, 40, 48]
+    spark_svg = "".join(
+        f'<rect x="{510 + i * 16}" y="{186 - sh}" width="8" height="{sh}" rx="3" fill="{INK if i >= 7 else LINE_STRONG}" opacity="{0.85 if i >= 7 else 0.55}"/>'
+        for i, sh in enumerate(spark_heights)
+    )
+
+    # Mini routed grid visual for Tile 2 (Mop Marine)
+    marine_svg = (
+        f'<g stroke="{LINE_STRONG}" stroke-width="1" fill="none">'
+        f'<rect x="1038" y="128" width="48" height="24" rx="6" fill="{BG}"/>'
+        f'<rect x="1108" y="128" width="48" height="24" rx="6" fill="{BG}"/>'
+        f'<rect x="1073" y="168" width="48" height="24" rx="6" fill="{BG3}"/>'
+        f'<path d="M1062 152 V160 H1097 V168 M1132 152 V160 H1097"/>'
+        f"</g>"
+        f'<circle cx="1097" cy="180" r="2.5" fill="{INK}" class="pb-dot pd-1"/>'
+    )
+
+    # Mini radar concentric rings for Tile 5 (NAFDAS)
+    radar_svg = (
+        f'<circle cx="1136" cy="348" r="24" fill="none" stroke="{LINE}" stroke-width="0.9"/>'
+        f'<circle cx="1136" cy="348" r="14" fill="none" stroke="{LINE_STRONG}" stroke-width="0.9"/>'
+        f'<circle cx="1136" cy="348" r="3" fill="{INK}"/>'
+        f'<circle cx="1136" cy="348" r="4" fill="none" stroke="{INK}" stroke-width="1" class="nafdas-rip"/>'
+    )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="Asymmetric Portfolio Bento Grid across five Kalle LLC engineering domains">
+  <defs>
+    <style>
+      @keyframes pbPulse {{
+        0%, 100% {{ opacity: 0.14; }}
+        10%, 22% {{ opacity: 0.95; }}
+        34% {{ opacity: 0.14; }}
+      }}
+      @keyframes nafdasRip {{
+        0% {{ r: 4; opacity: 0.9; }}
+        100% {{ r: 24; opacity: 0; }}
+      }}
+      .pb-bar, .pb-dot {{ animation: pbPulse 12.5s {EXPO_OUT} infinite; }}
+      .pd-0 {{ animation-delay: 0s; }}
+      .pd-1 {{ animation-delay: 2.5s; }}
+      .pd-2 {{ animation-delay: 5.0s; }}
+      .pd-3 {{ animation-delay: 7.5s; }}
+      .pd-4 {{ animation-delay: 10.0s; }}
+      .nafdas-rip {{ animation: nafdasRip 2.8s {EXPO_OUT} infinite; }}
+      @media (prefers-reduced-motion: reduce) {{
+        .pb-bar, .pb-dot, .nafdas-rip {{ animation: none !important; }}
+        .pb-bar, .pb-dot {{ opacity: 0.35; }}
+        .nafdas-rip {{ opacity: 0; }}
+      }}
+    </style>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="18" fill="{BG}" stroke="{LINE}" stroke-width="1"/>
+
+  <!-- Top Portfolio Chrome -->
+  <text x="26" y="30" font-family="{esc(FONT_MONO)}" font-size="10" fill="{INK70}" letter-spacing="1.5">PORTFOLIO BENTO  /  ASYMMETRIC SOLUTION SHOWCASE</text>
+  {micro_sig(w - 22, 31, "JK // PORTFOLIO 27")}
+
+  <!-- ROW 1: TILE 1 (7-col span, x=10..700) -->
+  {bento(10, 48, 690, 174, BG3, gap=6, r=14, stroke=LINE_STRONG)}
+  <rect x="34" y="54.2" width="52" height="1.6" rx="0.8" fill="{INK}" class="pb-bar pd-0"/>
+  <rect x="34" y="72" width="112" height="19" rx="9.5" fill="{INK}"/>
+  <text x="90" y="84.5" text-anchor="middle" font-family="{esc(FONT_MONO)}" font-size="8.2" font-weight="600" fill="{BG}" letter-spacing="1.0">ACTIVE DELIVERY</text>
+  {micro_sig(676, 86, "JK // 01")}
+  <text x="34" y="124" font-family="{esc(FONT_DISPLAY)}" font-size="22" font-weight="500" fill="{INK}" letter-spacing="-0.4">Enterprise Operations &amp; Automation</text>
+  <text x="34" y="150" font-family="{esc(FONT_DISPLAY)}" font-size="13" fill="{INK70}">Integrated POS, bakery, hospitality, studio, inventory, and</text>
+  <text x="34" y="169" font-family="{esc(FONT_DISPLAY)}" font-size="13" fill="{INK45}">financial reconciliation systems with strict role accountability.</text>
+  <text x="34" y="198" font-family="{esc(FONT_MONO)}" font-size="9.2" fill="{INK45}" letter-spacing="1.0">POS  ·  INVENTORY  ·  HOSPITALITY  ·  ASSETS  ·  DASHBOARDS</text>
+  {spark_svg}
+
+  <!-- ROW 1: TILE 2 (5-col span, x=700..1190) -->
+  {bento(700, 48, 490, 174, BG2, gap=6, r=14)}
+  <rect x="724" y="54.2" width="46" height="1.6" rx="0.8" fill="{INK}" class="pb-bar pd-1"/>
+  <rect x="724" y="72" width="118" height="19" rx="9.5" fill="{BG}" stroke="{LINE_STRONG}" stroke-width="0.9"/>
+  <text x="783" y="84.5" text-anchor="middle" font-family="{esc(FONT_MONO)}" font-size="8.2" fill="{INK70}" letter-spacing="0.9">PLATFORM DIRECTION</text>
+  {micro_sig(1166, 86, "JK // 02")}
+  <text x="724" y="122" font-family="{esc(FONT_DISPLAY)}" font-size="19.5" font-weight="500" fill="{INK}" letter-spacing="-0.3">Mop Marine Operations</text>
+  <text x="724" y="147" font-family="{esc(FONT_DISPLAY)}" font-size="12.5" fill="{INK45}">Oil &amp; gas, maritime, mining, and</text>
+  <text x="724" y="166" font-family="{esc(FONT_DISPLAY)}" font-size="12.5" fill="{INK45}">commodities ops, procurement &amp; HSE.</text>
+  <text x="724" y="198" font-family="{esc(FONT_MONO)}" font-size="9" fill="{INK25}" letter-spacing="0.9">MARITIME · PROCUREMENT · HSE · HR</text>
+  {marine_svg}
+
+  <!-- ROW 2: TILE 3 (5-col span, x=10..500) -->
+  {bento(10, 222, 490, 176, BG2, gap=6, r=14)}
+  <rect x="34" y="228.2" width="46" height="1.6" rx="0.8" fill="{INK}" class="pb-bar pd-2"/>
+  <rect x="34" y="246" width="76" height="19" rx="9.5" fill="{BG}" stroke="{LINE_STRONG}" stroke-width="0.9"/>
+  <text x="72" y="258.5" text-anchor="middle" font-family="{esc(FONT_MONO)}" font-size="8.2" fill="{INK70}" letter-spacing="0.9">RESEARCH</text>
+  {micro_sig(476, 260, "JK // 03")}
+  <text x="34" y="296" font-family="{esc(FONT_DISPLAY)}" font-size="19.5" font-weight="500" fill="{INK}" letter-spacing="-0.3">Forensics, Intelligence &amp; Audit</text>
+  <text x="34" y="322" font-family="{esc(FONT_DISPLAY)}" font-size="12.5" fill="{INK45}">Identity risk graphs, incident reconstruction, and financial</text>
+  <text x="34" y="341" font-family="{esc(FONT_DISPLAY)}" font-size="12.5" fill="{INK45}">auditability engineered with mandatory human review gates.</text>
+  <text x="34" y="372" font-family="{esc(FONT_MONO)}" font-size="9" fill="{INK25}" letter-spacing="0.9">LAWFUL BASIS  ·  CHAIN OF CUSTODY  ·  HUMAN REVIEW</text>
+
+  <!-- ROW 2: TILE 4 (3.5-col span, x=500..845) -->
+  {bento(500, 222, 345, 176, BG2, gap=6, r=14)}
+  <rect x="524" y="228.2" width="40" height="1.6" rx="0.8" fill="{INK}" class="pb-bar pd-3"/>
+  <rect x="524" y="246" width="84" height="19" rx="9.5" fill="{BG}" stroke="{LINE_STRONG}" stroke-width="0.9"/>
+  <text x="566" y="258.5" text-anchor="middle" font-family="{esc(FONT_MONO)}" font-size="8.2" fill="{INK70}" letter-spacing="0.9">INITIATIVE</text>
+  {micro_sig(822, 260, "JK // 04")}
+  <text x="524" y="296" font-family="{esc(FONT_DISPLAY)}" font-size="19" font-weight="500" fill="{INK}" letter-spacing="-0.3">MedSynse Health</text>
+  <text x="524" y="322" font-family="{esc(FONT_DISPLAY)}" font-size="12.5" fill="{INK45}">Digital medical access with</text>
+  <text x="524" y="341" font-family="{esc(FONT_DISPLAY)}" font-size="12.5" fill="{INK45}">privacy-conscious clinical flows.</text>
+  <text x="524" y="372" font-family="{esc(FONT_MONO)}" font-size="9" fill="{INK25}" letter-spacing="0.9">HEALTHCARE · WEB &amp; MOBILE</text>
+
+  <!-- ROW 2: TILE 5 (3.5-col span, x=845..1190) -->
+  {bento(845, 222, 345, 176, BG2, gap=6, r=14)}
+  <rect x="869" y="228.2" width="40" height="1.6" rx="0.8" fill="{INK}" class="pb-bar pd-4"/>
+  <rect x="869" y="246" width="84" height="19" rx="9.5" fill="{BG}" stroke="{LINE_STRONG}" stroke-width="0.9"/>
+  <text x="911" y="258.5" text-anchor="middle" font-family="{esc(FONT_MONO)}" font-size="8.2" fill="{INK70}" letter-spacing="0.9">INITIATIVE</text>
+  {micro_sig(1166, 260, "JK // 05")}
+  <text x="869" y="296" font-family="{esc(FONT_DISPLAY)}" font-size="19" font-weight="500" fill="{INK}" letter-spacing="-0.3">NAFDAS Safety</text>
+  <text x="869" y="322" font-family="{esc(FONT_DISPLAY)}" font-size="12.5" fill="{INK45}">Fire detection, live alarm</text>
+  <text x="869" y="341" font-family="{esc(FONT_DISPLAY)}" font-size="12.5" fill="{INK45}">telemetry &amp; clear escalation.</text>
+  <text x="869" y="372" font-family="{esc(FONT_MONO)}" font-size="9" fill="{INK25}" letter-spacing="0.9">SENSORS · TELEMETRY · SAFETY</text>
+  {radar_svg}
+</svg>
+"""
+
+
+# ---------------------------------------------------------------------------
 # 01. KINETIC HERO MASTHEAD (Upgrade 4)
 # ---------------------------------------------------------------------------
 def build_hero_masthead() -> str:
@@ -227,13 +600,12 @@ def build_hero_masthead() -> str:
     stat_blocks = []
     for idx, (num, label, sub) in enumerate(stats):
         x0 = idx * 300
-        if idx > 0:
-            stat_blocks.append(f'<line x1="{x0}" y1="358" x2="{x0}" y2="{h}" stroke="{LINE_SOFT}" stroke-width="1"/>')
+        stat_blocks.append(bento(x0 + 6, 358, 288, 108, BG2, gap=5, r=12))
         stat_blocks.append(
-            f'<rect x="{x0 + 44}" y="358" width="32" height="1.5" fill="{INK}" class="stat-tick st-{idx}"/>'
-            f'<text x="{x0 + 44}" y="405" font-family="{esc(FONT_MONO)}" font-size="30" font-weight="400" fill="{INK}" letter-spacing="-0.6">{esc(num)}</text>'
-            f'<text x="{x0 + 44}" y="428" font-family="{esc(FONT_MONO)}" font-size="10" fill="{INK45}" letter-spacing="1.4">{esc(label)}</text>'
-            f'<text x="{x0 + 44}" y="447" font-family="{esc(FONT_DISPLAY)}" font-size="11.5" fill="{INK25}">{esc(sub)}</text>'
+            f'<rect x="{x0 + 34}" y="363.2" width="36" height="1.5" rx="0.75" fill="{INK}" class="stat-tick st-{idx}"/>'
+            f'<text x="{x0 + 34}" y="405" font-family="{esc(FONT_MONO)}" font-size="29" font-weight="400" fill="{INK}" letter-spacing="-0.6">{esc(num)}</text>'
+            f'<text x="{x0 + 34}" y="427" font-family="{esc(FONT_MONO)}" font-size="9.5" fill="{INK45}" letter-spacing="1.35">{esc(label)}</text>'
+            f'<text x="{x0 + 34}" y="445" font-family="{esc(FONT_DISPLAY)}" font-size="11" fill="{INK25}">{esc(sub)}</text>'
         )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="Jackson Kalle — Systems Architect, Security &amp; Digital Forensics Engineer, Enterprise Automation Strategist">
@@ -250,7 +622,7 @@ def build_hero_masthead() -> str:
         100% {{ transform: translateX(1200px); opacity: 0; }}
       }}
       @keyframes gridScan {{
-        0% {{ transform: translateX(-120px); opacity: 0; }}
+        0% {{ transform: translateX(-200px); opacity: 0; }}
         10% {{ opacity: 1; }}
         90% {{ opacity: 1; }}
         100% {{ transform: translateX(1220px); opacity: 0; }}
@@ -275,10 +647,10 @@ def build_hero_masthead() -> str:
       .seal-radar {{ animation: radarSweep 12s linear infinite; }}
       .top-sweep {{ animation: progressSweep 10.5s cubic-bezier(0.16,0.84,0.32,1) infinite; }}
       .grid-beam {{ animation: gridScan 14s linear infinite; }}
-      .hero-l1 {{ animation: lineRise 0.85s cubic-bezier(0.16,0.84,0.32,1) 0.05s both; }}
-      .hero-l2 {{ animation: lineRise 0.85s cubic-bezier(0.16,0.84,0.32,1) 0.18s both; }}
-      .hero-sub {{ animation: fadeSettle 0.8s cubic-bezier(0.16,0.84,0.32,1) 0.34s both; }}
-      .hero-cta {{ animation: fadeSettle 0.8s cubic-bezier(0.16,0.84,0.32,1) 0.48s both; }}
+      .hero-l1 {{ animation: lineRise 0.9s cubic-bezier(0.16,1,0.3,1) 0.70s both; }}
+      .hero-l2 {{ animation: lineRise 0.9s cubic-bezier(0.16,1,0.3,1) 0.82s both; }}
+      .hero-sub {{ animation: fadeSettle 0.9s cubic-bezier(0.16,1,0.3,1) 0.98s both; }}
+      .hero-cta {{ animation: fadeSettle 0.9s cubic-bezier(0.16,1,0.3,1) 1.12s both; }}
       .xh-a {{ animation: xhairBreathe 6s ease-in-out infinite; }}
       .xh-b {{ animation: xhairBreathe 6s ease-in-out 3s infinite; }}
       .stat-tick {{ animation: statCycle 10s cubic-bezier(0.16,0.84,0.32,1) infinite; }}
@@ -304,14 +676,14 @@ def build_hero_masthead() -> str:
     </radialGradient>
     <linearGradient id="beamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="{INK}" stop-opacity="0"/>
-      <stop offset="70%" stop-color="{INK}" stop-opacity="0.04"/>
-      <stop offset="100%" stop-color="{INK}" stop-opacity="0.12"/>
+      <stop offset="50%" stop-color="{INK}" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="{INK}" stop-opacity="0"/>
     </linearGradient>
     <mask id="gridMask">
       <rect x="0" y="50" width="{w}" height="308" fill="url(#gridMaskGrad)"/>
     </mask>
     <clipPath id="heroClip">
-      <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="2"/>
+      <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="18"/>
     </clipPath>
     <clipPath id="lineClip1">
       <rect x="40" y="116" width="840" height="66"/>
@@ -329,24 +701,25 @@ def build_hero_masthead() -> str:
       {''.join(grid_lines)}
     </g>
     {''.join(coord_labels)}
-    <rect x="0" y="50" width="96" height="308" fill="url(#beamGrad)" class="grid-beam"/>
+    <rect x="0" y="50" width="180" height="308" fill="url(#beamGrad)" class="grid-beam"/>
 
     <!-- Topbar / Governance Nav Stamp -->
     <rect x="1" y="1" width="{w - 2}" height="48" fill="{BG2}"/>
     <line x1="0" y1="49" x2="{w}" y2="49" stroke="{LINE_SOFT}" stroke-width="1"/>
     <rect x="0" y="48.5" width="144" height="1.5" fill="{INK}" class="top-sweep"/>
 
-    <text x="44" y="30" font-family="{esc(FONT_DISPLAY)}" font-size="13.5" font-weight="600" fill="{INK}" letter-spacing="0.4">KALLE LLC<tspan dx="12" font-family="{esc(FONT_MONO)}" font-size="9.5" font-weight="400" fill="{INK45}" letter-spacing="1.5">SYSTEMS ARCHITECTURE</tspan></text>
+    {monogram(44, 13.5, 22)}
+    <text x="78" y="29" font-family="{esc(FONT_DISPLAY)}" font-size="13.5" font-weight="600" fill="{INK}" letter-spacing="0.4">KALLE LLC<tspan dx="12" font-family="{esc(FONT_MONO)}" font-size="9.5" font-weight="400" fill="{INK45}" letter-spacing="1.5">SYSTEMS ARCHITECTURE</tspan></text>
 
     <circle cx="784" cy="25.5" r="3" fill="{INK}" class="status-dot"/>
     <text x="795" y="29.5" font-family="{esc(FONT_MONO)}" font-size="10" fill="{INK45}" letter-spacing="1.2">ACTIVE</text>
     <text x="1156" y="29.5" text-anchor="end" font-family="{esc(FONT_MONO)}" font-size="10" fill="{INK45}" letter-spacing="1.0">2027 EDITION  ·  AFRICA / LAGOS · WAT</text>
 
     <!-- Corner Crosshairs -->
-    {crosshair(18, 68, cls="xh-a")}
-    {crosshair(w - 18, 68, cls="xh-b")}
-    {crosshair(18, 340, cls="xh-b")}
-    {crosshair(w - 18, 340, cls="xh-a")}
+    {crosshair(22, 68, cls="xh-a")}
+    {crosshair(w - 22, 68, cls="xh-b")}
+    {crosshair(22, 340, cls="xh-b")}
+    {crosshair(w - 22, 340, cls="xh-a")}
 
     <!-- Choreographed Editorial Headline Block -->
     <text x="44" y="104" font-family="{esc(FONT_MONO)}" font-size="10.5" fill="{INK45}" letter-spacing="1.9">SYSTEMS ARCHITECT  ·  SECURITY &amp; DIGITAL FORENSICS  ·  ENTERPRISE AUTOMATION</text>
@@ -386,8 +759,7 @@ def build_hero_masthead() -> str:
     with_radar=True,
 )}
 
-    <!-- Bottom 4-Column Hairline Stats Strip -->
-    <line x1="0" y1="358" x2="{w}" y2="358" stroke="{LINE_SOFT}" stroke-width="1"/>
+    <!-- Bottom 4-Column Bento Stats Strip -->
     {''.join(stat_blocks)}
   </g>
 </svg>
@@ -501,13 +873,13 @@ def build_live_telemetry() -> str:
     ]
     kpi_svg = []
     for idx, (val, lbl, sub) in enumerate(kpis):
-        y0 = 40 + idx * 83
+        y0 = 50 + idx * 76
         if idx > 0:
-            kpi_svg.append(f'<line x1="0" y1="{y0}" x2="250" y2="{y0}" stroke="{LINE_SOFT}" stroke-width="1"/>')
+            kpi_svg.append(f'<line x1="28" y1="{y0}" x2="232" y2="{y0}" stroke="{LINE_SOFT}" stroke-width="1"/>')
         kpi_svg.append(
-            f'<text x="28" y="{y0 + 38}" font-family="{esc(FONT_MONO)}" font-size="27" fill="{INK}" letter-spacing="-0.5">{esc(val)}</text>'
-            f'<text x="28" y="{y0 + 57}" font-family="{esc(FONT_MONO)}" font-size="9" fill="{INK45}" letter-spacing="1.3">{esc(lbl)}</text>'
-            f'<text x="28" y="{y0 + 72}" font-family="{esc(FONT_DISPLAY)}" font-size="10.5" fill="{INK25}">{esc(sub)}</text>'
+            f'<text x="32" y="{y0 + 34}" font-family="{esc(FONT_MONO)}" font-size="25" fill="{INK}" letter-spacing="-0.5">{esc(val)}</text>'
+            f'<text x="32" y="{y0 + 51}" font-family="{esc(FONT_MONO)}" font-size="8.8" fill="{INK45}" letter-spacing="1.25">{esc(lbl)}</text>'
+            f'<text x="32" y="{y0 + 65}" font-family="{esc(FONT_DISPLAY)}" font-size="10.2" fill="{INK25}">{esc(sub)}</text>'
         )
 
     # Center column waveform (x=250..830, plot area x=284..796, y=94..234)
@@ -545,21 +917,21 @@ def build_live_telemetry() -> str:
     )
     last_x, last_y = pts[-1]
 
-    # Right column language bars (x=830..1200)
+    # Right column language bars (x=830..1190)
     lang_svg = []
-    bar_max_w = 310.0
+    bar_max_w = 296.0
     for idx, lang in enumerate(languages):
-        ly = 98 + idx * 44
+        ly = 104 + idx * 44
         name = str(lang.get("name", "Other"))
         pct = float(lang.get("pct", 0.0))
         bw = max(6.0, (pct / 100.0) * bar_max_w)
         lang_svg.append(
             f'<text x="860" y="{ly}" font-family="{esc(FONT_MONO)}" font-size="10.5" fill="{INK70}" letter-spacing="0.6">{esc(name)}</text>'
-            f'<text x="1170" y="{ly}" text-anchor="end" font-family="{esc(FONT_MONO)}" font-size="10" fill="{INK45}">{pct:.1f}%</text>'
+            f'<text x="1156" y="{ly}" text-anchor="end" font-family="{esc(FONT_MONO)}" font-size="10" fill="{INK45}">{pct:.1f}%</text>'
             f'<rect x="860" y="{ly + 10}" width="{bar_max_w:.1f}" height="4" rx="2" fill="{BG3}"/>'
             f'<rect x="860" y="{ly + 10}" width="{bw:.1f}" height="4" rx="2" fill="{INK if idx == 0 else INK70}" class="lang-bar lb-{idx}"/>'
         )
-    lb_delays = "\n".join(f"      .lb-{i} {{ animation-delay: {0.2 + i * 0.18:.2f}s; }}" for i in range(len(languages)))
+    lb_delays = "\n".join(f"      .lb-{i} {{ animation-delay: {0.8 + i * 0.18:.2f}s; }}" for i in range(len(languages)))
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="Live Self-Hosted GitHub Telemetry for jackkalle">
   <defs>
@@ -583,7 +955,7 @@ def build_live_telemetry() -> str:
         100% {{ transform: scaleX(1); }}
       }}
       @keyframes syncBlink {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.25; }} }}
-      .wave-base {{ stroke-dasharray: {total_len:.1f}; animation: drawWave 1.6s cubic-bezier(0.16,0.84,0.32,1) both; }}
+      .wave-base {{ stroke-dasharray: {total_len:.1f}; animation: drawWave 1.6s cubic-bezier(0.16,0.84,0.32,1) 0.6s both; }}
       .wave-pulse {{ stroke-dasharray: 48 {total_len:.1f}; animation: waveRunner 6.5s linear infinite; }}
       .beacon-ring {{ animation: beaconRing 2.6s cubic-bezier(0.16,0.84,0.32,1) infinite; }}
       .lang-bar {{ transform-box: fill-box; transform-origin: left center; animation: barGrow 1.1s cubic-bezier(0.16,0.84,0.32,1) both; }}
@@ -611,16 +983,17 @@ def build_live_telemetry() -> str:
   <text x="763" y="24" font-family="{esc(FONT_MONO)}" font-size="9.5" fill="{INK45}" letter-spacing="1.1">SYNCED {esc(synced)}</text>
   <text x="1176" y="24" text-anchor="end" font-family="{esc(FONT_MONO)}" font-size="9.5" fill="{INK25}" letter-spacing="1.1">{esc(source)}</text>
 
-  <!-- Vertical Dividers -->
-  <line x1="250" y1="39" x2="250" y2="{h}" stroke="{LINE}" stroke-width="1"/>
-  <line x1="830" y1="39" x2="830" y2="{h}" stroke="{LINE}" stroke-width="1"/>
+  <!-- 3 Inset Rounded Bento Telemetry Containers -->
+  {bento(10, 44, 240, 236, BG2, gap=6, r=14)}
+  {bento(250, 44, 580, 236, BG2, gap=6, r=14)}
+  {bento(830, 44, 360, 236, BG2, gap=6, r=14)}
 
   <!-- Left KPIs -->
   {''.join(kpi_svg)}
 
   <!-- Center Activity Waveform -->
-  <text x="284" y="68" font-family="{esc(FONT_MONO)}" font-size="9.5" fill="{INK45}" letter-spacing="1.4">RECENT REPOSITORY ACTIVITY CADENCE (24 BUCKETS)</text>
-  <text x="796" y="68" text-anchor="end" font-family="{esc(FONT_MONO)}" font-size="9" fill="{INK25}" letter-spacing="1.0">PEAK {max_val}</text>
+  <text x="284" y="74" font-family="{esc(FONT_MONO)}" font-size="9.5" fill="{INK45}" letter-spacing="1.4">RECENT REPOSITORY ACTIVITY CADENCE (24 BUCKETS)</text>
+  <text x="796" y="74" text-anchor="end" font-family="{esc(FONT_MONO)}" font-size="9" fill="{INK25}" letter-spacing="1.0">PEAK {max_val}</text>
   {''.join(grid_ticks)}
   <polygon points="{area_str}" fill="url(#areaGrad)"/>
   <path d="{path_d}" fill="none" stroke="{LINE_STRONG}" stroke-width="1.5" class="wave-base"/>
@@ -634,9 +1007,9 @@ def build_live_telemetry() -> str:
   <text x="{px1:.1f}" y="256" text-anchor="end" font-family="{esc(FONT_MONO)}" font-size="8.8" fill="{INK45}">LATEST</text>
 
   <!-- Right Language Distribution -->
-  <text x="860" y="68" font-family="{esc(FONT_MONO)}" font-size="9.5" fill="{INK45}" letter-spacing="1.4">PRIMARY LANGUAGE SHARE</text>
+  <text x="860" y="74" font-family="{esc(FONT_MONO)}" font-size="9.5" fill="{INK45}" letter-spacing="1.4">PRIMARY LANGUAGE SHARE</text>
   {''.join(lang_svg)}
-  <text x="860" y="266" font-family="{esc(FONT_MONO)}" font-size="8.8" fill="{INK25}">AUTO-SYNCED VIA GITHUB NATIVE API</text>
+  {micro_sig(1162, 263, "JK // TELEMETRY")}
 </svg>
 """
 
@@ -684,35 +1057,33 @@ def build_repo_card(idx: int, repo: dict) -> str:
       }}
     </style>
     <clipPath id="rcClip_{idx}">
-      <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="2"/>
+      <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="16"/>
     </clipPath>
   </defs>
 
-  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="2" fill="{BG}" stroke="{LINE}" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="16" fill="{BG}" stroke="{LINE}" stroke-width="1"/>
   <g clip-path="url(#rcClip_{idx})">
-    <rect x="0" y="1" width="96" height="1.5" fill="{INK}" class="c-sweep"/>
-    {crosshair(w - 14, 14, 10, INK45, 0.5)}
+    <rect x="0" y="3.5" width="96" height="1.4" fill="{INK}" class="c-sweep"/>
 
     <!-- Top meta row -->
     <circle cx="28" cy="28" r="2.6" fill="{INK}" class="c-dot"/>
     <text x="40" y="31.5" font-family="{esc(FONT_MONO)}" font-size="9.5" fill="{INK45}" letter-spacing="1.2">0{idx + 1}  /  PUBLIC REPOSITORY</text>
 
-    <rect x="{w - lang_w - 26}" y="19" width="{lang_w}" height="19" rx="9.5" fill="{BG2}" stroke="{LINE_STRONG}" stroke-width="0.9"/>
-    <text x="{w - lang_w / 2.0 - 26:.1f}" y="31.5" text-anchor="middle" font-family="{esc(FONT_MONO)}" font-size="9" fill="{INK70}" letter-spacing="0.8">{esc(lang)}</text>
+    <rect x="{w - lang_w - 24}" y="19" width="{lang_w}" height="19" rx="9.5" fill="{BG2}" stroke="{LINE_STRONG}" stroke-width="0.9"/>
+    <text x="{w - lang_w / 2.0 - 24:.1f}" y="31.5" text-anchor="middle" font-family="{esc(FONT_MONO)}" font-size="9" fill="{INK70}" letter-spacing="0.8">{esc(lang)}</text>
 
     <!-- Repo Name -->
-    <text x="26" y="68" font-family="{esc(FONT_DISPLAY)}" font-size="19" font-weight="500" fill="{INK}" letter-spacing="-0.3"><tspan fill="{INK45}" font-weight="400">jackkalle / </tspan>{esc(name)}</text>
+    <text x="26" y="66" font-family="{esc(FONT_DISPLAY)}" font-size="19" font-weight="500" fill="{INK}" letter-spacing="-0.3"><tspan fill="{INK45}" font-weight="400">jackkalle / </tspan>{esc(name)}</text>
 
     <!-- Description -->
-    <text x="26" y="95" font-family="{esc(FONT_DISPLAY)}" font-size="12.5" fill="{INK70}">{esc(line1)}</text>
-    <text x="26" y="114" font-family="{esc(FONT_DISPLAY)}" font-size="12.5" fill="{INK45}">{esc(line2)}</text>
+    <text x="26" y="92" font-family="{esc(FONT_DISPLAY)}" font-size="12.5" fill="{INK70}">{esc(line1)}</text>
+    <text x="26" y="111" font-family="{esc(FONT_DISPLAY)}" font-size="12.5" fill="{INK45}">{esc(line2)}</text>
 
-    <!-- Footer telemetry bar -->
-    <rect x="1" y="134" width="{w - 2}" height="39" fill="{BG2}"/>
-    <line x1="0" y1="134" x2="{w}" y2="134" stroke="{LINE_SOFT}" stroke-width="1"/>
-    <text x="26" y="157" font-family="{esc(FONT_MONO)}" font-size="9.2" fill="{INK45}" letter-spacing="1.0">STARS {stars:02d}  ·  FORKS {forks:02d}  ·  UPDATED {esc(updated)}</text>
+    <!-- Rounded Footer Bento Strip -->
+    {bento(10, 126, w - 20, 40, BG2, gap=4, r=10)}
+    <text x="28" y="150" font-family="{esc(FONT_MONO)}" font-size="9.2" fill="{INK45}" letter-spacing="1.0">STARS {stars:02d}  ·  FORKS {forks:02d}  ·  UPDATED {esc(updated)}</text>
     <g class="c-arrow">
-      <text x="{w - 26}" y="157" text-anchor="end" font-family="{esc(FONT_MONO)}" font-size="9.2" fill="{INK}" letter-spacing="1.1">OPEN REPO -&gt;</text>
+      <text x="{w - 28}" y="150" text-anchor="end" font-family="{esc(FONT_MONO)}" font-size="9.2" fill="{INK}" letter-spacing="1.1">OPEN REPO -&gt;</text>
     </g>
   </g>
 </svg>
@@ -822,8 +1193,8 @@ def build_sys_wireframe(
   <line x1="0" y1="39" x2="{w}" y2="39" stroke="{LINE_SOFT}" stroke-width="1"/>
   <text x="32" y="24" font-family="{esc(FONT_MONO)}" font-size="10.2" fill="{INK70}" letter-spacing="1.4">{esc(header_left)}</text>
   <text x="{w - 32}" y="24" text-anchor="end" font-family="{esc(FONT_MONO)}" font-size="9.5" fill="{INK45}" letter-spacing="1.1">{esc(header_right)}</text>
-  {crosshair(14, 52, 10, INK45, 0.5)}
-  {crosshair(w - 14, 52, 10, INK45, 0.5)}
+  {crosshair(20, 52, 10, INK45, 0.5)}
+  {crosshair(w - 20, 52, 10, INK45, 0.5)}
   {''.join(left_svg)}
   {bus_svg}
   {''.join(stage_svg)}
@@ -890,8 +1261,8 @@ def build_capabilities_grid() -> str:
         col, row = idx % 3, idx // 3
         x0, y0 = col * 400, row * 192
         fill = BG if ((row + col) % 2 == 0) else BG2
-        cells.append(f'<rect x="{x0 + 1}" y="{y0 + 1}" width="398" height="190" fill="{fill}"/>')
-        cells.append(f'<rect x="{x0 + 1}" y="{y0 + 1}" width="398" height="1.5" fill="{INK}" class="cap-bar cb-{idx}"/>')
+        cells.append(bento(x0, y0, 400, 192))
+        cells.append(f'<rect x="{x0 + 26}" y="{y0 + 5.25}" width="44" height="1.5" rx="0.75" fill="{INK}" class="cap-bar cb-{idx}"/>')
         cells.append(icon_svg(ico, x0 + 26, y0 + 24, 17, INK70))
         cells.append(
             f'<circle cx="{x0 + 368}" cy="{y0 + 32}" r="2.5" fill="{INK}" class="cap-dot cd-{idx}"/>'
@@ -920,11 +1291,8 @@ def build_capabilities_grid() -> str:
   </defs>
   <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="2" fill="{BG}" stroke="{LINE}" stroke-width="1"/>
   {''.join(cells)}
-  <line x1="400" y1="0" x2="400" y2="{h}" stroke="{LINE}" stroke-width="1"/>
-  <line x1="800" y1="0" x2="800" y2="{h}" stroke="{LINE}" stroke-width="1"/>
-  <line x1="0" y1="192" x2="{w}" y2="192" stroke="{LINE}" stroke-width="1"/>
-  {crosshair(400, 192, 12, INK45, 0.7)}
-  {crosshair(800, 192, 12, INK45, 0.7)}
+  {crosshair(400, 192, 8, INK45, 0.7)}
+  {crosshair(800, 192, 8, INK45, 0.7)}
 </svg>
 """
 
@@ -994,8 +1362,8 @@ def build_solutions_blueprint() -> str:
   <line x1="0" y1="39" x2="{w}" y2="39" stroke="{LINE_SOFT}" stroke-width="1"/>
   <text x="24" y="24" font-family="{esc(FONT_MONO)}" font-size="10.5" fill="{INK70}" letter-spacing="1.4">02.1-02.5  /  SOLUTION ARCHITECTURE &amp; RESEARCH DIRECTIONS</text>
   <text x="{w - 24}" y="24" text-anchor="end" font-family="{esc(FONT_MONO)}" font-size="9.5" fill="{INK45}" letter-spacing="1.1">STATUS ACCURATELY LABELLED PER REPOSITORY</text>
-  {crosshair(12, 50)}
-  {crosshair(w - 12, 50)}
+  {crosshair(20, 50)}
+  {crosshair(w - 20, 50)}
   {''.join(svg_cards)}
   {''.join(connectors)}
   <rect x="24" y="274" width="1152" height="52" rx="2" fill="{BG2}" stroke="{LINE_STRONG}" stroke-width="1"/>
@@ -1023,7 +1391,7 @@ def build_principles_matrix() -> str:
         col, row = idx % 4, idx // 4
         x0, y0 = col * 300, row * 144
         fill = BG if ((row + col) % 2 == 0) else BG2
-        cells.append(f'<rect x="{x0 + 1}" y="{y0 + 1}" width="298" height="142" fill="{fill}"/>')
+        cells.append(bento(x0, y0, 300, 144))
         cells.append(
             f'<circle cx="{x0 + 44}" cy="{y0 + 38}" r="18" fill="{BG}" stroke="{LINE_STRONG}" stroke-width="1"/>'
             f'<circle cx="{x0 + 44}" cy="{y0 + 38}" r="18" fill="none" stroke="{INK}" stroke-width="1.5" class="ring-hi rh-{idx}"/>'
@@ -1047,13 +1415,9 @@ def build_principles_matrix() -> str:
   </defs>
   <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="2" fill="{BG}" stroke="{LINE}" stroke-width="1"/>
   {''.join(cells)}
-  <line x1="300" y1="0" x2="300" y2="{h}" stroke="{LINE}" stroke-width="1"/>
-  <line x1="600" y1="0" x2="600" y2="{h}" stroke="{LINE}" stroke-width="1"/>
-  <line x1="900" y1="0" x2="900" y2="{h}" stroke="{LINE}" stroke-width="1"/>
-  <line x1="0" y1="144" x2="{w}" y2="144" stroke="{LINE}" stroke-width="1"/>
-  {crosshair(300, 144, 10, INK45, 0.6)}
-  {crosshair(600, 144, 10, INK45, 0.6)}
-  {crosshair(900, 144, 10, INK45, 0.6)}
+  {crosshair(300, 144, 8, INK45, 0.6)}
+  {crosshair(600, 144, 8, INK45, 0.6)}
+  {crosshair(900, 144, 8, INK45, 0.6)}
 </svg>
 """
 
@@ -1128,10 +1492,9 @@ def build_tech_ledger() -> str:
     col_svg, col_w = [], 300
     for c_idx, (heading, items) in enumerate(columns):
         x0 = c_idx * col_w
-        if c_idx > 0:
-            col_svg.append(f'<line x1="{x0}" y1="0" x2="{x0}" y2="188" stroke="{LINE_SOFT}" stroke-width="1"/>')
+        col_svg.append(bento(x0, 0, 300, 188))
         col_svg.append(
-            f'<rect x="{x0 + 1}" y="1" width="298" height="1.5" fill="{INK}" class="col-bar tk-{c_idx}"/>'
+            f'<rect x="{x0 + 24}" y="5.25" width="40" height="1.5" rx="0.75" fill="{INK}" class="col-bar tk-{c_idx}"/>'
             f'<circle cx="{x0 + 274}" cy="31" r="2.2" fill="{INK}" class="col-dot tk-{c_idx}"/>'
             f'<text x="{x0 + 24}" y="35" font-family="{esc(FONT_MONO)}" font-size="10" fill="{INK45}" letter-spacing="1.3">{esc(heading)}</text>'
             f'<line x1="{x0 + 24}" y1="47" x2="{x0 + col_w - 24}" y2="47" stroke="{LINE_SOFT}" stroke-width="1"/>'
@@ -1161,8 +1524,7 @@ def build_tech_ledger() -> str:
   </defs>
   <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="2" fill="{BG}" stroke="{LINE}" stroke-width="1"/>
   {''.join(col_svg)}
-  <rect x="1" y="188" width="{w - 2}" height="43" fill="{BG2}"/>
-  <line x1="0" y1="188" x2="{w}" y2="188" stroke="{LINE}" stroke-width="1"/>
+  {bento(0, 188, w, 44, BG3)}
   <text x="24" y="213.5" font-family="{esc(FONT_MONO)}" font-size="9.5" fill="{INK45}" letter-spacing="1.2">WORKING TOOLKIT / SELECTED BY PROJECT REQUIREMENTS, TEAM CAPABILITY, AND MAINTAINABILITY</text>
   <text x="{w - 24}" y="213.5" text-anchor="end" font-family="{esc(FONT_MONO)}" font-size="9.5" fill="{INK25}" letter-spacing="1.0">05.1 - 05.4</text>
 </svg>
@@ -1182,9 +1544,9 @@ def build_roadmap_2027() -> str:
     for idx, (code, q) in enumerate(questions):
         x0 = idx * 240
         if idx > 0:
-            q_svg.append(f'<line x1="{x0}" y1="0" x2="{x0}" y2="82" stroke="{LINE_SOFT}" stroke-width="1"/>')
+            q_svg.append(f'<line x1="{x0}" y1="20" x2="{x0}" y2="62" stroke="{LINE}" stroke-width="1"/>')
         q_svg.append(
-            f'<rect x="{x0 + 1}" y="1" width="238" height="1.5" fill="{INK}" class="q-hi qh-{idx}"/>'
+            f'<rect x="{x0 + 22}" y="5.25" width="40" height="1.5" rx="0.75" fill="{INK}" class="q-hi qh-{idx}"/>'
             f'<text x="{x0 + 22}" y="32" font-family="{esc(FONT_MONO)}" font-size="9.5" fill="{INK45}" letter-spacing="1.2">{code} · CONTROL GATE</text>'
             f'<text x="{x0 + 22}" y="58" font-family="{esc(FONT_DISPLAY)}" font-size="14.5" font-weight="500" fill="{INK}">{esc(q)}</text>'
         )
@@ -1203,7 +1565,7 @@ def build_roadmap_2027() -> str:
         col, row = idx % 4, idx // 4
         x0, y0 = col * 300, 82 + row * 120
         fill = BG if ((row + col) % 2 == 0) else BG2
-        t_svg.append(f'<rect x="{x0 + 1}" y="{y0 + 1}" width="298" height="118" fill="{fill}"/>')
+        t_svg.append(bento(x0, y0, 300, 120))
         t_svg.append(
             f'<circle cx="{x0 + 276}" cy="{y0 + 28}" r="2.2" fill="{INK}" class="tr-dot td-{idx}"/>'
             f'<text x="{x0 + 24}" y="{y0 + 32}" font-family="{esc(FONT_MONO)}" font-size="10" fill="{INK45}" letter-spacing="1.1">2027 / {num}</text>'
@@ -1227,51 +1589,53 @@ def build_roadmap_2027() -> str:
     </style>
   </defs>
   <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="2" fill="{BG}" stroke="{LINE}" stroke-width="1"/>
-  <rect x="1" y="1" width="{w - 2}" height="81" fill="{BG3}"/>
+  {bento(0, 0, w, 82, BG3)}
   {''.join(q_svg)}
   {''.join(t_svg)}
-  <line x1="0" y1="82" x2="{w}" y2="82" stroke="{LINE_STRONG}" stroke-width="1"/>
-  <line x1="300" y1="82" x2="300" y2="{h}" stroke="{LINE}" stroke-width="1"/>
-  <line x1="600" y1="82" x2="600" y2="{h}" stroke="{LINE}" stroke-width="1"/>
-  <line x1="900" y1="82" x2="900" y2="{h}" stroke="{LINE}" stroke-width="1"/>
-  <line x1="0" y1="202" x2="{w}" y2="202" stroke="{LINE}" stroke-width="1"/>
-  {crosshair(300, 202, 10, INK45, 0.6)}
-  {crosshair(600, 202, 10, INK45, 0.6)}
-  {crosshair(900, 202, 10, INK45, 0.6)}
+  {crosshair(300, 202, 8, INK45, 0.6)}
+  {crosshair(600, 202, 8, INK45, 0.6)}
+  {crosshair(900, 202, 8, INK45, 0.6)}
 </svg>
 """
 
 
 def build_footer_colophon() -> str:
-    w, h = 1200, 224
+    w, h = 1200, 256
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="Jackson Kalle Colophon — Engineering trust, accountability, and operational control">
   <defs>
     <style>
       @keyframes spinFooterSeal {{ from {{ transform: rotate(0deg); }} to {{ transform: rotate(360deg); }} }}
       @keyframes spinFooterRev {{ from {{ transform: rotate(360deg); }} to {{ transform: rotate(0deg); }} }}
       @keyframes colophonDot {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.25; }} }}
+      @keyframes sigDraw {{ 0% {{ stroke-dashoffset: 168; }} 100% {{ stroke-dashoffset: 0; }} }}
       .seal-spin {{ animation: spinFooterSeal 34s linear infinite; }}
       .seal-reticle {{ animation: spinFooterRev 48s linear infinite; }}
       .col-live {{ animation: colophonDot 2.6s ease-in-out infinite; }}
+      .sig-draw {{ stroke-dasharray: 168; animation: sigDraw 1.4s cubic-bezier(0.16,1,0.3,1) 1.2s both; }}
       @media (prefers-reduced-motion: reduce) {{
-        .seal-spin, .seal-reticle, .col-live {{ animation: none !important; }}
+        .seal-spin, .seal-reticle, .col-live, .sig-draw {{ animation: none !important; }}
       }}
     </style>
   </defs>
   <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="2" fill="{BG}" stroke="{LINE}" stroke-width="1"/>
-  {crosshair(16, 16)}
-  {crosshair(w - 16, 16)}
-  {crosshair(16, h - 16)}
-  {crosshair(w - 16, h - 16)}
+  {crosshair(22, 22)}
+  {crosshair(w - 22, 22)}
+  {crosshair(22, h - 22)}
+  {crosshair(w - 22, h - 22)}
   <text x="44" y="48" font-family="{esc(FONT_MONO)}" font-size="10" fill="{INK45}" letter-spacing="1.8">COLOPHON  ·  JACKSON KALLE  ·  KALLE LLC  ·  FEDERAL REPUBLIC OF NIGERIA</text>
   <text x="44" y="102" font-family="{esc(FONT_DISPLAY)}" font-size="38" font-weight="500" fill="{INK}" letter-spacing="-1.2">Engineering trust, <tspan fill="{INK45}">accountability &amp; control.</tspan></text>
   <text x="44" y="138" font-family="{esc(FONT_DISPLAY)}" font-size="14.5" fill="{INK70}">I build systems that make operations visible, responsibility traceable, and technology dependable.</text>
   <line x1="44" y1="168" x2="940" y2="168" stroke="{LINE_SOFT}" stroke-width="1"/>
   <circle cx="48" cy="190" r="2.8" fill="{INK}" class="col-live"/>
   <text x="60" y="194" font-family="{esc(FONT_MONO)}" font-size="10" fill="{INK45}" letter-spacing="1.15">WORK@KALLE.LLC  ·  KALLE.LLC  ·  GITHUB.COM/JACKKALLE  ·  ZERO THIRD-PARTY ASSETS</text>
+  <line x1="44" y1="212" x2="940" y2="212" stroke="{LINE_SOFT}" stroke-width="1"/>
+  {monogram(44, 221, 22)}
+  <text x="78" y="236" font-family="{esc(FONT_MONO)}" font-size="9.5" fill="{INK70}" letter-spacing="1.3">SIGNED  /  JACKSON KALLE  ·  SYSTEMS ARCHITECT</text>
+  <text x="940" y="236" text-anchor="end" font-family="{esc(FONT_MONO)}" font-size="9.5" fill="{INK45}" letter-spacing="1.3">SIG 4B41-4C4C-45 · 2027</text>
+  <line x1="772" y1="243" x2="940" y2="243" stroke="{INK}" stroke-width="1" class="sig-draw"/>
 {seal_group(
     cx=1086,
-    cy=112,
+    cy=128,
     outer_r=58,
     inner_r=45,
     text_r=50.5,
@@ -1290,10 +1654,14 @@ def main() -> None:
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     outputs: dict[str, str] = {
         "hero-masthead.svg": build_hero_masthead(),
+        "chip-website.svg": build_link_chip("globe", "kalle.llc", "web", 0.6),
+        "chip-github.svg": build_link_chip("github", "github.com/jackkalle", "gh", 2.2),
+        "chip-email.svg": build_link_chip("mail", "work@kalle.llc", "mail", 3.8),
         "audit-stream.svg": build_audit_stream(),
         "topline-01-practice.svg": build_topline("shield", "PART I / CAPABILITIES & PRACTICE", "01.1 - 01.6", "p1", 9.0),
         "capabilities-grid.svg": build_capabilities_grid(),
         "topline-02-solutions.svg": build_topline("layers", "PART II / SELECTED WORK & SOLUTIONS", "02.1 - 02.5", "p2", 9.5),
+        "portfolio-bento.svg": build_portfolio_bento(),
         "solutions-blueprint.svg": build_solutions_blueprint(),
         "sys-enterprise-ops.svg": build_sys_wireframe(
             "eops",
@@ -1381,7 +1749,15 @@ def main() -> None:
         fname = repo_slugs.get(key, f"repo-{key}.svg")
         outputs[fname] = build_repo_card(idx, repo)
 
-    for filename, svg_content in outputs.items():
+    for idx, (filename, raw_svg) in enumerate(outputs.items()):
+        is_chip = filename.startswith("chip-")
+        is_topline = filename.startswith("topline-")
+        svg_content = finalize(
+            raw_svg,
+            frame=True,
+            skeleton_mode=not (is_chip or is_topline),
+            glass_delay=(idx % 5) * 1.4 + 1.2,
+        )
         ET.fromstring(svg_content)
         cleaned = svg_content.replace("http://www.w3.org/2000/svg", "")
         assert "http://" not in cleaned and "https://" not in cleaned, f"External URL detected in {filename}"

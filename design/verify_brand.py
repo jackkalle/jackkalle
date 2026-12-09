@@ -48,8 +48,9 @@ def main() -> int:
         assert src.startswith("./assets/") and src.endswith(".svg"), f"Non-local image: {src}"
         assert (ROOT / src[2:]).exists(), f"Missing referenced asset: {src}"
 
-    # 2. Zero forbidden 3rd-party hosts or unwanted section-sign glyphs in README.md
+    # 2. Zero forbidden 3rd-party hosts, section-sign glyphs, or private BRAND.md links in README.md
     assert "§" not in readme, "Section symbol (§) forbidden in README.md; use ASCII index (e.g. 01.1)"
+    assert "BRAND.md" not in readme, "Private BRAND.md must not be linked from public README.md"
     for host in FORBIDDEN_HOSTS:
         assert host not in readme, f"Forbidden 3rd-party host in README.md: {host}"
 

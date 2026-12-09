@@ -1,41 +1,116 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 224" width="1200" height="224" role="img" aria-label="Jackson Kalle Colophon — Engineering trust, accountability, and operational control">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 256" width="1200" height="256" role="img" aria-label="Jackson Kalle Colophon — Engineering trust, accountability, and operational control">
   <defs>
     <style>
       @keyframes spinFooterSeal { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
       @keyframes spinFooterRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
       @keyframes colophonDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+      @keyframes sigDraw { 0% { stroke-dashoffset: 168; } 100% { stroke-dashoffset: 0; } }
       .seal-spin { animation: spinFooterSeal 34s linear infinite; }
       .seal-reticle { animation: spinFooterRev 48s linear infinite; }
       .col-live { animation: colophonDot 2.6s ease-in-out infinite; }
+      .sig-draw { stroke-dasharray: 168; animation: sigDraw 1.4s cubic-bezier(0.16,1,0.3,1) 1.2s both; }
       @media (prefers-reduced-motion: reduce) {
-        .seal-spin, .seal-reticle, .col-live { animation: none !important; }
+        .seal-spin, .seal-reticle, .col-live, .sig-draw { animation: none !important; }
+      }
+    
+      @keyframes plateIn { 0% { opacity: 0; transform: translateY(7px); } 100% { opacity: 1; transform: translateY(0px); } }
+      @keyframes skelOut { 0%, 44% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes skelShine { 0% { transform: translateX(0px) skewX(-20deg); } 100% { transform: translateX(1580px) skewX(-20deg); } }
+      .plate-in { animation: plateIn 0.88s cubic-bezier(0.16,1,0.3,1) 0.36s both; }
+      .skel { opacity: 0; animation: skelOut 1.18s cubic-bezier(0.16,1,0.3,1) both; pointer-events: none; }
+      .skel-shine { animation: skelShine 1.05s cubic-bezier(0.16,1,0.3,1) both; }
+
+      @keyframes glassReflect {
+        0%, 62% { transform: translateX(-403px) skewX(-24deg); opacity: 0; }
+        68% { opacity: 1; }
+        92% { opacity: 1; }
+        100% { transform: translateX(1834px) skewX(-24deg); opacity: 0; }
+      }
+      .glass-sheen { animation: glassReflect 9.5s cubic-bezier(0.16,1,0.3,1) 1.2s infinite; pointer-events: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .skel, .glass-sheen { display: none !important; }
+        .plate-in { animation: none !important; opacity: 1 !important; transform: none !important; }
       }
     </style>
+  
+    <filter id="filmNoise" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <filter id="plateFeather" filterUnits="userSpaceOnUse" x="-16" y="-16" width="1232" height="288">
+      <feGaussianBlur stdDeviation="2.4"/>
+    </filter>
+    <mask id="plateMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="256">
+      <rect x="3.0" y="3.0" width="1194.0" height="250.0" rx="18" fill="#ffffff" filter="url(#plateFeather)"/>
+    </mask>
+    <linearGradient id="plateEdge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F4F1E9" stop-opacity="0.26"/>
+      <stop offset="18%" stop-color="#4B4A47" stop-opacity="0.85"/>
+      <stop offset="70%" stop-color="#282826" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#1B1B19" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="topSpecular" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F4F1E9" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#F4F1E9" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#F4F1E9" stop-opacity="0.34"/>
+      <stop offset="78%" stop-color="#F4F1E9" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#F4F1E9" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="glassGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F4F1E9" stop-opacity="0"/>
+      <stop offset="38%" stop-color="#F4F1E9" stop-opacity="0.035"/>
+      <stop offset="50%" stop-color="#F4F1E9" stop-opacity="0.085"/>
+      <stop offset="62%" stop-color="#F4F1E9" stop-opacity="0.035"/>
+      <stop offset="100%" stop-color="#F4F1E9" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="skelGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F4F1E9" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#F4F1E9" stop-opacity="0.075"/>
+      <stop offset="55%" stop-color="#F4F1E9" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#F4F1E9" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="edgeFadeBot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0A0A09" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0A0A09" stop-opacity="0.55"/>
+    </linearGradient>
   </defs>
-  <rect x="0.5" y="0.5" width="1199" height="223" rx="2" fill="#0A0A09" stroke="#282826" stroke-width="1"/>
-  <g stroke="#73726D" stroke-width="1" opacity="0.55"><line x1="10.0" y1="16.0" x2="22.0" y2="16.0"/><line x1="16.0" y1="10.0" x2="16.0" y2="22.0"/></g>
-  <g stroke="#73726D" stroke-width="1" opacity="0.55"><line x1="1178.0" y1="16.0" x2="1190.0" y2="16.0"/><line x1="1184.0" y1="10.0" x2="1184.0" y2="22.0"/></g>
-  <g stroke="#73726D" stroke-width="1" opacity="0.55"><line x1="10.0" y1="208.0" x2="22.0" y2="208.0"/><line x1="16.0" y1="202.0" x2="16.0" y2="214.0"/></g>
-  <g stroke="#73726D" stroke-width="1" opacity="0.55"><line x1="1178.0" y1="208.0" x2="1190.0" y2="208.0"/><line x1="1184.0" y1="202.0" x2="1184.0" y2="214.0"/></g>
+  <g mask="url(#plateMask)">
+  <g class="plate-in">
+  <rect x="0.5" y="0.5" width="1199" height="255" rx="8" fill="#0A0A09"/>
+  <g stroke="#73726D" stroke-width="1" opacity="0.55"><line x1="16.0" y1="22.0" x2="28.0" y2="22.0"/><line x1="22.0" y1="16.0" x2="22.0" y2="28.0"/></g>
+  <g stroke="#73726D" stroke-width="1" opacity="0.55"><line x1="1172.0" y1="22.0" x2="1184.0" y2="22.0"/><line x1="1178.0" y1="16.0" x2="1178.0" y2="28.0"/></g>
+  <g stroke="#73726D" stroke-width="1" opacity="0.55"><line x1="16.0" y1="234.0" x2="28.0" y2="234.0"/><line x1="22.0" y1="228.0" x2="22.0" y2="240.0"/></g>
+  <g stroke="#73726D" stroke-width="1" opacity="0.55"><line x1="1172.0" y1="234.0" x2="1184.0" y2="234.0"/><line x1="1178.0" y1="228.0" x2="1178.0" y2="240.0"/></g>
   <text x="44" y="48" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#73726D" letter-spacing="1.8">COLOPHON  ·  JACKSON KALLE  ·  KALLE LLC  ·  FEDERAL REPUBLIC OF NIGERIA</text>
   <text x="44" y="102" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif" font-size="38" font-weight="500" fill="#F4F1E9" letter-spacing="-1.2">Engineering trust, <tspan fill="#73726D">accountability &amp; control.</tspan></text>
   <text x="44" y="138" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif" font-size="14.5" fill="#AEACA6">I build systems that make operations visible, responsibility traceable, and technology dependable.</text>
   <line x1="44" y1="168" x2="940" y2="168" stroke="#1B1B19" stroke-width="1"/>
   <circle cx="48" cy="190" r="2.8" fill="#F4F1E9" class="col-live"/>
   <text x="60" y="194" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#73726D" letter-spacing="1.15">WORK@KALLE.LLC  ·  KALLE.LLC  ·  GITHUB.COM/JACKKALLE  ·  ZERO THIRD-PARTY ASSETS</text>
+  <line x1="44" y1="212" x2="940" y2="212" stroke="#1B1B19" stroke-width="1"/>
+  <g><rect x="44.0" y="221.0" width="22.0" height="22.0" rx="6" fill="#191916" stroke="#4B4A47" stroke-width="1"/><line x1="48.0" y1="222.2" x2="62.0" y2="222.2" stroke="#F4F1E9" stroke-width="0.7" opacity="0.24"/><line x1="48.0" y1="238.5" x2="62.0" y2="238.5" stroke="#282826" stroke-width="1"/><text x="55.0" y="234.6" text-anchor="middle" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="8.8" font-weight="600" fill="#F4F1E9" letter-spacing="0.4">JK</text></g>
+  <text x="78" y="236" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="9.5" fill="#AEACA6" letter-spacing="1.3">SIGNED  /  JACKSON KALLE  ·  SYSTEMS ARCHITECT</text>
+  <text x="940" y="236" text-anchor="end" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="9.5" fill="#73726D" letter-spacing="1.3">SIG 4B41-4C4C-45 · 2027</text>
+  <line x1="772" y1="243" x2="940" y2="243" stroke="#F4F1E9" stroke-width="1" class="sig-draw"/>
   <g>
-    <line x1="1086.0" y1="50.0" x2="1086.0" y2="44.0" stroke="#444340" stroke-width="1"/><line x1="1148.0" y1="112.0" x2="1154.0" y2="112.0" stroke="#444340" stroke-width="1"/><line x1="1086.0" y1="174.0" x2="1086.0" y2="180.0" stroke="#444340" stroke-width="1"/><line x1="1024.0" y1="112.0" x2="1018.0" y2="112.0" stroke="#444340" stroke-width="1"/>
-    <circle cx="1086.0" cy="112.0" r="58.0" fill="#111110" stroke="#4B4A47" stroke-width="1"/>
-    <circle cx="1086.0" cy="112.0" r="45.0" fill="none" stroke="#1B1B19" stroke-width="1"/>
-    <circle cx="1086.0" cy="112.0" r="34.0" fill="none" stroke="#282826" stroke-width="0.8" stroke-dasharray="2 5" class="seal-reticle" style="transform-origin: 1086.0px 112.0px;"/>
+    <line x1="1086.0" y1="66.0" x2="1086.0" y2="60.0" stroke="#444340" stroke-width="1"/><line x1="1148.0" y1="128.0" x2="1154.0" y2="128.0" stroke="#444340" stroke-width="1"/><line x1="1086.0" y1="190.0" x2="1086.0" y2="196.0" stroke="#444340" stroke-width="1"/><line x1="1024.0" y1="128.0" x2="1018.0" y2="128.0" stroke="#444340" stroke-width="1"/>
+    <circle cx="1086.0" cy="128.0" r="58.0" fill="#111110" stroke="#4B4A47" stroke-width="1"/>
+    <circle cx="1086.0" cy="128.0" r="45.0" fill="none" stroke="#1B1B19" stroke-width="1"/>
+    <circle cx="1086.0" cy="128.0" r="34.0" fill="none" stroke="#282826" stroke-width="0.8" stroke-dasharray="2 5" class="seal-reticle" style="transform-origin: 1086.0px 128.0px;"/>
     
-    <g class="seal-spin" style="transform-origin: 1086.0px 112.0px;">
-      <path id="footerSealPath" d="M 1086.0,112.0 m -50.5,0 a 50.5,50.5 0 1,1 101.0,0 a 50.5,50.5 0 1,1 -101.0,0" fill="none"/>
+    <g class="seal-spin" style="transform-origin: 1086.0px 128.0px;">
+      <path id="footerSealPath" d="M 1086.0,128.0 m -50.5,0 a 50.5,50.5 0 1,1 101.0,0 a 50.5,50.5 0 1,1 -101.0,0" fill="none"/>
       <text font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="7.4" fill="#73726D" letter-spacing="2.2">
         <textPath href="#footerSealPath" startOffset="0%">KALLE LLC · GOVERNANCE · ARCHITECTURE · </textPath>
       </text>
     </g>
-    <text x="1086.0" y="109.0" text-anchor="middle" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#F4F1E9" letter-spacing="0.8">2027</text>
-    <text x="1086.0" y="125.0" text-anchor="middle" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="8.5" fill="#73726D" letter-spacing="1.6">KALLE LLC</text>
+    <text x="1086.0" y="125.0" text-anchor="middle" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#F4F1E9" letter-spacing="0.8">2027</text>
+    <text x="1086.0" y="141.0" text-anchor="middle" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="8.5" fill="#73726D" letter-spacing="1.6">KALLE LLC</text>
+  </g>
+  </g>
+  <rect x="0" y="0" width="1200" height="256" filter="url(#filmNoise)" opacity="0.045"/>
+  <rect x="0" y="0" width="288" height="256" fill="url(#glassGrad)" class="glass-sheen"/>
+  <g class="skel"><rect x="0" y="0" width="1200" height="256" fill="#0A0A09"/><rect x="36" y="56.3" width="288.0" height="10" rx="5" fill="#111110"/><rect x="36" y="82.3" width="528.0" height="9" rx="4.5" fill="#111110"/><rect x="36" y="102.3" width="408.0" height="9" rx="4.5" fill="#111110"/><rect x="672.0" y="46.1" width="456.0" height="158.7" rx="14" fill="#111110"/><rect x="-320" y="0" width="320" height="256" fill="url(#skelGlow)" class="skel-shine"/></g>
+  <rect x="4.5" y="4.5" width="1191.0" height="247.0" rx="16.5" fill="none" stroke="url(#plateEdge)" stroke-width="1"/><line x1="21.0" y1="5.0" x2="1179.0" y2="5.0" stroke="url(#topSpecular)" stroke-width="1"/>
   </g>
 </svg>
