@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 290" width="1200" height="290" role="img" aria-label="Live Self-Hosted GitHub Telemetry for jackkalle">
+  <defs>
+    <style>
+      @keyframes drawWave {
+        0% { stroke-dashoffset: 1000.9; }
+        100% { stroke-dashoffset: 0; }
+      }
+      @keyframes waveRunner {
+        0% { stroke-dashoffset: 1048.9; opacity: 0.2; }
+        15% { opacity: 1; }
+        85% { opacity: 1; }
+        100% { stroke-dashoffset: 0; opacity: 0.2; }
+      }
+      @keyframes beaconRing {
+        0% { r: 3; opacity: 0.9; }
+        100% { r: 13; opacity: 0; }
+      }
+      @keyframes barGrow {
+        0% { transform: scaleX(0); }
+        100% { transform: scaleX(1); }
+      }
+      @keyframes syncBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+      .wave-base { stroke-dasharray: 1000.9; animation: drawWave 1.6s cubic-bezier(0.16,0.84,0.32,1) both; }
+      .wave-pulse { stroke-dasharray: 48 1000.9; animation: waveRunner 6.5s linear infinite; }
+      .beacon-ring { animation: beaconRing 2.6s cubic-bezier(0.16,0.84,0.32,1) infinite; }
+      .lang-bar { transform-box: fill-box; transform-origin: left center; animation: barGrow 1.1s cubic-bezier(0.16,0.84,0.32,1) both; }
+      .sync-dot { animation: syncBlink 2.6s ease-in-out infinite; }
+      .lb-0 { animation-delay: 0.20s; }
+      .lb-1 { animation-delay: 0.38s; }
+      .lb-2 { animation-delay: 0.56s; }
+      @media (prefers-reduced-motion: reduce) {
+        .wave-base, .wave-pulse, .beacon-ring, .lang-bar, .sync-dot { animation: none !important; }
+        .wave-base { stroke-dashoffset: 0 !important; }
+        .wave-pulse, .beacon-ring { opacity: 0 !important; }
+        .lang-bar { transform: none !important; }
+      }
+    </style>
+    <linearGradient id="areaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F4F1E9" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#F4F1E9" stop-opacity="0.01"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="1199" height="289" rx="2" fill="#0A0A09" stroke="#282826" stroke-width="1"/>
+  <rect x="1" y="1" width="1198" height="38" fill="#111110"/>
+  <line x1="0" y1="39" x2="1200" y2="39" stroke="#1B1B19" stroke-width="1"/>
+  <g transform="translate(20.0,12.0) scale(0.6250)" fill="none" stroke="#AEACA6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></g>
+  <text x="44" y="24" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="10.2" fill="#AEACA6" letter-spacing="1.4">LIVE GITHUB TELEMETRY  /  @JACKKALLE</text>
+  <circle cx="752" cy="20" r="2.8" fill="#F4F1E9" class="sync-dot"/>
+  <text x="763" y="24" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="9.5" fill="#73726D" letter-spacing="1.1">SYNCED 2026-12-09 12:52 WAT</text>
+  <text x="1176" y="24" text-anchor="end" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="9.5" fill="#444340" letter-spacing="1.1">GITHUB REST API</text>
+
+  <!-- Vertical Dividers -->
+  <line x1="250" y1="39" x2="250" y2="290" stroke="#282826" stroke-width="1"/>
+  <line x1="830" y1="39" x2="830" y2="290" stroke="#282826" stroke-width="1"/>
+
+  <!-- Left KPIs -->
+  <text x="28" y="78" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="27" fill="#F4F1E9" letter-spacing="-0.5">137</text><text x="28" y="97" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="9" fill="#73726D" letter-spacing="1.3">PUBLIC REPOSITORIES</text><text x="28" y="112" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" fill="#444340">GitHub owned &amp; forked</text><line x1="0" y1="123" x2="250" y2="123" stroke="#1B1B19" stroke-width="1"/><text x="28" y="161" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="27" fill="#F4F1E9" letter-spacing="-0.5">26</text><text x="28" y="180" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="9" fill="#73726D" letter-spacing="1.3">REPOSITORY STARS</text><text x="28" y="195" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" fill="#444340">Across public repos</text><line x1="0" y1="206" x2="250" y2="206" stroke="#1B1B19" stroke-width="1"/><text x="28" y="244" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="27" fill="#F4F1E9" letter-spacing="-0.5">09</text><text x="28" y="263" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="9" fill="#73726D" letter-spacing="1.3">ORIGINAL SOURCES</text><text x="28" y="278" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" fill="#444340">Non-fork repositories</text>
+
+  <!-- Center Activity Waveform -->
+  <text x="284" y="68" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="9.5" fill="#73726D" letter-spacing="1.4">RECENT REPOSITORY ACTIVITY CADENCE (24 BUCKETS)</text>
+  <text x="796" y="68" text-anchor="end" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="9" fill="#444340" letter-spacing="1.0">PEAK 6</text>
+  <line x1="284.0" y1="98.0" x2="796.0" y2="98.0" stroke="#1B1B19" stroke-width="1" stroke-dasharray="2 4"/><line x1="284.0" y1="143.3" x2="796.0" y2="143.3" stroke="#1B1B19" stroke-width="1" stroke-dasharray="2 4"/><line x1="284.0" y1="188.7" x2="796.0" y2="188.7" stroke="#1B1B19" stroke-width="1" stroke-dasharray="2 4"/><line x1="284.0" y1="234.0" x2="796.0" y2="234.0" stroke="#1B1B19" stroke-width="1" stroke-dasharray="2 4"/>
+  <polygon points="284.0,234.0 284.0,166.0 306.3,234.0 328.5,234.0 350.8,211.3 373.0,234.0 395.3,234.0 417.6,234.0 439.8,211.3 462.1,234.0 484.3,234.0 506.6,211.3 528.9,211.3 551.1,234.0 573.4,234.0 595.7,234.0 617.9,234.0 640.2,211.3 662.4,188.7 684.7,98.0 707.0,234.0 729.2,188.7 751.5,234.0 773.7,143.3 796.0,211.3 796.0,234.0" fill="url(#areaGrad)"/>
+  <path d="M 284.0 166.0 L 306.3 234.0 L 328.5 234.0 L 350.8 211.3 L 373.0 234.0 L 395.3 234.0 L 417.6 234.0 L 439.8 211.3 L 462.1 234.0 L 484.3 234.0 L 506.6 211.3 L 528.9 211.3 L 551.1 234.0 L 573.4 234.0 L 595.7 234.0 L 617.9 234.0 L 640.2 211.3 L 662.4 188.7 L 684.7 98.0 L 707.0 234.0 L 729.2 188.7 L 751.5 234.0 L 773.7 143.3 L 796.0 211.3" fill="none" stroke="#4B4A47" stroke-width="1.5" class="wave-base"/>
+  <path d="M 284.0 166.0 L 306.3 234.0 L 328.5 234.0 L 350.8 211.3 L 373.0 234.0 L 395.3 234.0 L 417.6 234.0 L 439.8 211.3 L 462.1 234.0 L 484.3 234.0 L 506.6 211.3 L 528.9 211.3 L 551.1 234.0 L 573.4 234.0 L 595.7 234.0 L 617.9 234.0 L 640.2 211.3 L 662.4 188.7 L 684.7 98.0 L 707.0 234.0 L 729.2 188.7 L 751.5 234.0 L 773.7 143.3 L 796.0 211.3" fill="none" stroke="#F4F1E9" stroke-width="1.8" stroke-linecap="round" class="wave-pulse"/>
+  <circle cx="284.0" cy="166.0" r="2.2" fill="#0A0A09" stroke="#AEACA6" stroke-width="1"/><circle cx="350.8" cy="211.3" r="2.2" fill="#0A0A09" stroke="#AEACA6" stroke-width="1"/><circle cx="439.8" cy="211.3" r="2.2" fill="#0A0A09" stroke="#AEACA6" stroke-width="1"/><circle cx="506.6" cy="211.3" r="2.2" fill="#0A0A09" stroke="#AEACA6" stroke-width="1"/><circle cx="528.9" cy="211.3" r="2.2" fill="#0A0A09" stroke="#AEACA6" stroke-width="1"/><circle cx="640.2" cy="211.3" r="2.2" fill="#0A0A09" stroke="#AEACA6" stroke-width="1"/><circle cx="662.4" cy="188.7" r="2.2" fill="#0A0A09" stroke="#AEACA6" stroke-width="1"/><circle cx="684.7" cy="98.0" r="2.2" fill="#0A0A09" stroke="#AEACA6" stroke-width="1"/><circle cx="729.2" cy="188.7" r="2.2" fill="#0A0A09" stroke="#AEACA6" stroke-width="1"/><circle cx="773.7" cy="143.3" r="2.2" fill="#0A0A09" stroke="#AEACA6" stroke-width="1"/><circle cx="796.0" cy="211.3" r="2.2" fill="#0A0A09" stroke="#AEACA6" stroke-width="1"/>
+  <circle cx="796.0" cy="211.3" r="3" fill="#F4F1E9"/>
+  <circle cx="796.0" cy="211.3" r="3" fill="none" stroke="#F4F1E9" stroke-width="1" class="beacon-ring"/>
+  <line x1="284.0" y1="234.0" x2="796.0" y2="234.0" stroke="#282826" stroke-width="1"/>
+  <text x="284.0" y="256" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="8.8" fill="#444340">T-24</text>
+  <text x="540.0" y="256" text-anchor="middle" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="8.8" fill="#444340">SELF-HOSTED NATIVE GITHUB ACTION</text>
+  <text x="796.0" y="256" text-anchor="end" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="8.8" fill="#73726D">LATEST</text>
+
+  <!-- Right Language Distribution -->
+  <text x="860" y="68" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="9.5" fill="#73726D" letter-spacing="1.4">PRIMARY LANGUAGE SHARE</text>
+  <text x="860" y="98" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#AEACA6" letter-spacing="0.6">TypeScript</text><text x="1170" y="98" text-anchor="end" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#73726D">71.4%</text><rect x="860" y="108" width="310.0" height="4" rx="2" fill="#191916"/><rect x="860" y="108" width="221.3" height="4" rx="2" fill="#F4F1E9" class="lang-bar lb-0"/><text x="860" y="142" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#AEACA6" letter-spacing="0.6">Python</text><text x="1170" y="142" text-anchor="end" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#73726D">14.3%</text><rect x="860" y="152" width="310.0" height="4" rx="2" fill="#191916"/><rect x="860" y="152" width="44.3" height="4" rx="2" fill="#AEACA6" class="lang-bar lb-1"/><text x="860" y="186" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#AEACA6" letter-spacing="0.6">JavaScript</text><text x="1170" y="186" text-anchor="end" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#73726D">14.3%</text><rect x="860" y="196" width="310.0" height="4" rx="2" fill="#191916"/><rect x="860" y="196" width="44.3" height="4" rx="2" fill="#AEACA6" class="lang-bar lb-2"/>
+  <text x="860" y="266" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="8.8" fill="#444340">AUTO-SYNCED VIA GITHUB NATIVE API</text>
+</svg>

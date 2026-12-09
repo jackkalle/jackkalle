@@ -1,5 +1,5 @@
 <!-- KALLE LLC / JACKSON KALLE :: MONOCHROME EDITORIAL PROFILE (2027 EDITION) -->
-<!-- Zero third-party runtime assets. All animated SVG plates built from design/tokens.json -->
+<!-- Zero third-party runtime assets. All 26 animated SVG plates built from design/tokens.json -->
 
 <div align="center">
   <img src="./assets/hero-masthead.svg" width="100%" alt="Jackson Kalle, Systems Architect, Security and Digital Forensics Engineer, and Enterprise Automation Strategist at Kalle LLC" />
@@ -25,7 +25,11 @@ A serious system does more than log that an event occurred. Where appropriate, i
 
 <br/>
 
-<img src="./assets/topline-01-practice.svg" width="100%" alt="Part I: Capabilities and Practice, sections 1.1 to 1.6" />
+<img src="./assets/audit-stream.svg" width="100%" alt="Illustrative Kalle LLC accountability audit stream capturing timestamp, initiator, action, state delta, authority, SHA-256 evidence hash, and verification status" />
+
+<br/>
+
+<img src="./assets/topline-01-practice.svg" width="100%" alt="Part I: Capabilities and Practice, sections 01.1 to 01.6" />
 
 ## What does Jackson Kalle help organisations achieve?
 
@@ -71,7 +75,7 @@ Organisations come to Kalle LLC to replace informal, person-dependent workflows 
 
 <br/>
 
-<img src="./assets/topline-02-solutions.svg" width="100%" alt="Part II: Selected Work and Solutions, sections 2.1 to 2.5" />
+<img src="./assets/topline-02-solutions.svg" width="100%" alt="Part II: Selected Work and Solutions, sections 02.1 to 02.5" />
 
 ## Selected work, initiatives, and solution areas
 
@@ -90,6 +94,8 @@ Each initiative below reflects an active engineering area, product direction, or
 
 Integrated operational software for environments where finance, inventory, sales, staff permissions, assets, and service delivery must stay reconciled.
 
+<img src="./assets/sys-enterprise-ops.svg" width="100%" alt="Enterprise Operations and Automation wireframe blueprint" />
+
 - Bakery and food-service POS and daily operations
 - Inventory, costing, purchasing, and procurement workflows
 - Hotel, restaurant, and hospitality management automation
@@ -105,6 +111,8 @@ Integrated operational software for environments where finance, inventory, sales
 
 Enterprise operations platform direction targeting oil and gas, maritime, mining, agriculture, and commodities operations.
 
+<img src="./assets/sys-mop-marine.svg" width="100%" alt="Mop Marine Operations Suite wireframe blueprint" />
+
 - **Scope:** Inventory, procurement, finance, asset management, maintenance, HR, project control, and HSE workflows.
 - **Architectural emphasis:** Connected operational records, strict approval hierarchies, management reporting, and end-to-end traceability.
 
@@ -117,6 +125,8 @@ Enterprise operations platform direction targeting oil and gas, maritime, mining
 
 Digital health platform initiative focused on expanding access to medical services through dependable digital workflows.
 
+<img src="./assets/sys-medsynse.svg" width="100%" alt="MedSynse digital health wireframe blueprint" />
+
 - **Architectural emphasis:** Clear patient and clinician interfaces, privacy-conscious data handling, and maintainable web and mobile architecture.
 
 </details>
@@ -127,6 +137,8 @@ Digital health platform initiative focused on expanding access to medical servic
 <br/>
 
 Fire detection and alarm systems initiative centered on safety and physical-digital infrastructure.
+
+<img src="./assets/sys-nafdas.svg" width="100%" alt="NAFDAS fire detection and alarm systems wireframe blueprint with live sensor telemetry nodes" />
 
 - **Architectural emphasis:** Service reliability, telemetry monitoring, hardware-software integration, and clear incident response workflows.
 
@@ -139,24 +151,35 @@ Fire detection and alarm systems initiative centered on safety and physical-digi
 
 System architecture research covering identity and reputation risk analysis, structured incident and case management, financial auditability, anomaly detection, and evidence-aware records.
 
+<img src="./assets/sys-forensics-research.svg" width="100%" alt="Digital Forensics, Intelligence, and Audit Research wireframe blueprint with mandatory human review gate" />
+
 - **Governance requirement:** High-responsibility domains require a defined legal basis, strict data governance, scoped access control, mandatory human review, documented limitations, and safeguards against false positives or misuse.
 
 </details>
 
 <br/>
 
-### Public repositories
+### Live GitHub telemetry and public repositories
 
-| Index | Repository | Area |
-| :---: | :--- | :--- |
-| `01` | [**`jackkalle/Knatsar-Antivirus`**](https://github.com/jackkalle/Knatsar-Antivirus) | Security engineering and endpoint detection |
-| `02` | [**`jackkalle/Barter-Knatsar`**](https://github.com/jackkalle/Barter-Knatsar) | Exchange and transactional platform engineering |
-| `03` | [**`jackkalle/tarian`**](https://github.com/jackkalle/tarian) | Systems tooling and defensive infrastructure |
-| `04` | [**`jackkalle/unicorn`**](https://github.com/jackkalle/unicorn) | Full-stack application engineering |
+Self-hosted telemetry plates synced directly from GitHub's official API via [sync-telemetry.yml](./.github/workflows/sync-telemetry.yml) with zero external proxy services.
 
 <br/>
 
-<img src="./assets/topline-03-principles.svg" width="100%" alt="Part III: Engineering Principles, sections 3.1 to 3.8" />
+<img src="./assets/live-telemetry.svg" width="100%" alt="Live self-hosted GitHub telemetry for jackkalle showing public repositories, activity waveform, and language share" />
+
+<br/>
+
+<div align="center">
+  <a href="https://github.com/jackkalle/Knatsar-Antivirus"><img width="49%" src="./assets/repo-knatsar-antivirus.svg" alt="jackkalle/Knatsar-Antivirus repository card" /></a>
+  <a href="https://github.com/jackkalle/Barter-Knatsar"><img width="49%" src="./assets/repo-barter-knatsar.svg" alt="jackkalle/Barter-Knatsar repository card" /></a>
+  <br/>
+  <a href="https://github.com/jackkalle/tarian"><img width="49%" src="./assets/repo-tarian.svg" alt="jackkalle/tarian repository card" /></a>
+  <a href="https://github.com/jackkalle/unicorn"><img width="49%" src="./assets/repo-unicorn.svg" alt="jackkalle/unicorn repository card" /></a>
+</div>
+
+<br/>
+
+<img src="./assets/topline-03-principles.svg" width="100%" alt="Part III: Engineering Principles, sections 03.1 to 03.8" />
 
 ## Engineering principles
 
@@ -168,7 +191,7 @@ Every system is evaluated past the demo stage by verifiable operational metrics:
 
 <br/>
 
-<img src="./assets/topline-04-approach.svg" width="100%" alt="Part IV: Delivery Methodology, sections 4.1 to 4.7" />
+<img src="./assets/topline-04-approach.svg" width="100%" alt="Part IV: Delivery Methodology, sections 04.1 to 04.7" />
 
 ## How projects are delivered
 
@@ -188,7 +211,7 @@ Every system is evaluated past the demo stage by verifiable operational metrics:
 
 <br/>
 
-<img src="./assets/topline-05-stack.svg" width="100%" alt="Part V: Working Technology Toolkit, sections 5.1 to 5.4" />
+<img src="./assets/topline-05-stack.svg" width="100%" alt="Part V: Working Technology Toolkit, sections 05.1 to 05.4" />
 
 ## Working technology toolkit
 
@@ -211,7 +234,7 @@ Tools are chosen per engagement based on system requirements, team capability, o
 
 <br/>
 
-<img src="./assets/topline-06-roadmap.svg" width="100%" alt="Part VI: 2027 Direction and Sectors, sections 6.1 to 6.8" />
+<img src="./assets/topline-06-roadmap.svg" width="100%" alt="Part VI: 2027 Direction and Sectors, sections 06.1 to 06.8" />
 
 ## 2027 direction and operating sectors
 
@@ -229,7 +252,7 @@ Active interest in technology education, coding, robotics, and practical technic
 
 <br/>
 
-<img src="./assets/topline-07-connect.svg" width="100%" alt="Part VII: Collaboration and Record, sections 7.1 to 7.3" />
+<img src="./assets/topline-07-connect.svg" width="100%" alt="Part VII: Collaboration and Record, sections 07.1 to 07.3" />
 
 ## Collaboration and direct channels
 

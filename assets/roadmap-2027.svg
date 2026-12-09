@@ -1,16 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 322" width="1200" height="322" role="img" aria-label="Five Engineering Control Questions and Eight 2027 Direction Tracks">
   <defs>
     <style>
-      @keyframes qScan {
-        0%, 100% { opacity: 0.08; }
-        8%, 18% { opacity: 0.95; }
-        28% { opacity: 0.08; }
-      }
-      @keyframes trackDot {
-        0%, 100% { opacity: 0.15; }
-        10%, 20% { opacity: 0.95; }
-        30% { opacity: 0.15; }
-      }
+      @keyframes qScan { 0%, 100% { opacity: 0.08; } 8%, 18% { opacity: 0.95; } 28% { opacity: 0.08; } }
+      @keyframes trackDot { 0%, 100% { opacity: 0.15; } 10%, 20% { opacity: 0.95; } 30% { opacity: 0.15; } }
       .q-hi { animation: qScan 10s cubic-bezier(0.16,0.84,0.32,1) infinite; }
       .tr-dot { animation: trackDot 12s cubic-bezier(0.16,0.84,0.32,1) infinite; }
       .qh-0 { animation-delay: 0.0s; }

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 232" width="1200" height="232" role="img" aria-label="02.2  /  MOP MARINE OPERATIONS SUITE BLUEPRINT">
+  <defs>
+    <style>
+      @keyframes pktFlow_mop {
+        0% { stroke-dashoffset: 32; opacity: 0.25; }
+        50% { opacity: 1; }
+        100% { stroke-dashoffset: 0; opacity: 0.25; }
+      }
+      @keyframes stagePulse_mop {
+        0%, 100% { opacity: 0.1; }
+        12%, 28% { opacity: 0.95; }
+        42% { opacity: 0.1; }
+      }
+      @keyframes radarRipple_mop {
+        0% { r: 3; opacity: 0.9; }
+        100% { r: 12; opacity: 0; }
+      }
+      .pkt-h, .pkt-in { animation: pktFlow_mop 2.6s linear infinite; }
+      .st-bar { animation: stagePulse_mop 7.2s cubic-bezier(0.16,0.84,0.32,1) infinite; }
+      .rad-ring { animation: radarRipple_mop 2.4s cubic-bezier(0.16,0.84,0.32,1) infinite; }
+      .sb-0 { animation-delay: 0.0s; }
+      .ph-0 { animation-delay: 0.0s; }
+      .sb-1 { animation-delay: 1.8s; }
+      .ph-1 { animation-delay: 0.5s; }
+      .sb-2 { animation-delay: 3.6s; }
+      .ph-2 { animation-delay: 1.0s; }
+      .sb-3 { animation-delay: 5.4s; }
+      .ph-3 { animation-delay: 1.5s; }
+      .pi-0 { animation-delay: 0.00s; }
+      .rr-0 { animation-delay: 0.0s; }
+      .pi-1 { animation-delay: 0.45s; }
+      .rr-1 { animation-delay: 0.8s; }
+      .pi-2 { animation-delay: 0.90s; }
+      .rr-2 { animation-delay: 1.6s; }
+      .pi-3 { animation-delay: 1.35s; }
+      .rr-3 { animation-delay: 2.4s; }
+      @media (prefers-reduced-motion: reduce) {
+        .pkt-h, .pkt-in, .st-bar, .rad-ring { animation: none !important; }
+        .pkt-h, .pkt-in, .rad-ring { opacity: 0 !important; }
+        .st-bar { opacity: 0.35 !important; }
+      }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="1199" height="231" rx="2" fill="#0A0A09" stroke="#282826" stroke-width="1"/>
+  <rect x="1" y="1" width="1198" height="38" fill="#111110"/>
+  <line x1="0" y1="39" x2="1200" y2="39" stroke="#1B1B19" stroke-width="1"/>
+  <text x="32" y="24" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="10.2" fill="#AEACA6" letter-spacing="1.4">02.2  /  MOP MARINE OPERATIONS SUITE BLUEPRINT</text>
+  <text x="1168" y="24" text-anchor="end" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="9.5" fill="#73726D" letter-spacing="1.1">PLATFORM DIRECTION  ·  MARITIME · ENERGY · HSE</text>
+  <g stroke="#73726D" stroke-width="1" opacity="0.5"><line x1="9.0" y1="52.0" x2="19.0" y2="52.0"/><line x1="14.0" y1="47.0" x2="14.0" y2="57.0"/></g>
+  <g stroke="#73726D" stroke-width="1" opacity="0.5"><line x1="1181.0" y1="52.0" x2="1191.0" y2="52.0"/><line x1="1186.0" y1="47.0" x2="1186.0" y2="57.0"/></g>
+  <rect x="32" y="61.0" width="188" height="30" rx="2" fill="#111110" stroke="#282826" stroke-width="1"/><text x="46" y="79.5" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="9.2" fill="#AEACA6" letter-spacing="1.0">OIL &amp; GAS</text><line x1="220" y1="76.0" x2="246.0" y2="76.0" stroke="#282826" stroke-width="1"/><line x1="220" y1="76.0" x2="246.0" y2="76.0" stroke="#F4F1E9" stroke-width="1.2" stroke-dasharray="5 22" class="pkt-in pi-0"/><rect x="32" y="101.0" width="188" height="30" rx="2" fill="#111110" stroke="#282826" stroke-width="1"/><text x="46" y="119.5" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="9.2" fill="#AEACA6" letter-spacing="1.0">MARITIME FLEET</text><line x1="220" y1="116.0" x2="246.0" y2="116.0" stroke="#282826" stroke-width="1"/><line x1="220" y1="116.0" x2="246.0" y2="116.0" stroke="#F4F1E9" stroke-width="1.2" stroke-dasharray="5 22" class="pkt-in pi-1"/><rect x="32" y="141.0" width="188" height="30" rx="2" fill="#111110" stroke="#282826" stroke-width="1"/><text x="46" y="159.5" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="9.2" fill="#AEACA6" letter-spacing="1.0">MINING &amp; ASSETS</text><line x1="220" y1="156.0" x2="246.0" y2="156.0" stroke="#282826" stroke-width="1"/><line x1="220" y1="156.0" x2="246.0" y2="156.0" stroke="#F4F1E9" stroke-width="1.2" stroke-dasharray="5 22" class="pkt-in pi-2"/><rect x="32" y="181.0" width="188" height="30" rx="2" fill="#111110" stroke="#282826" stroke-width="1"/><text x="46" y="199.5" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="9.2" fill="#AEACA6" letter-spacing="1.0">COMMODITIES</text><line x1="220" y1="196.0" x2="246.0" y2="196.0" stroke="#282826" stroke-width="1"/><line x1="220" y1="196.0" x2="246.0" y2="196.0" stroke="#F4F1E9" stroke-width="1.2" stroke-dasharray="5 22" class="pkt-in pi-3"/>
+  <line x1="246.0" y1="76.0" x2="246.0" y2="196.0" stroke="#4B4A47" stroke-width="1"/><line x1="246.0" y1="136.0" x2="282.0" y2="136.0" stroke="#282826" stroke-width="1"/><line x1="246.0" y1="136.0" x2="282.0" y2="136.0" stroke="#F4F1E9" stroke-width="1.3" stroke-dasharray="6 26" class="pkt-h"/><path d="M 277.0,132.5 L 282.0,136.0 L 277.0,139.5" fill="none" stroke="#AEACA6" stroke-width="1"/>
+  <g><rect x="282.0" y="94.0" width="200.5" height="84.0" rx="2" fill="#111110" stroke="#282826" stroke-width="1"/><rect x="283.0" y="95.0" width="198.5" height="1.5" fill="#F4F1E9" class="st-bar sb-0"/><text x="296.0" y="115.0" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="9.5" fill="#73726D" letter-spacing="1.2">01 · INGEST</text><text x="296.0" y="137.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="500" fill="#F4F1E9">Operations Bus</text><text x="296.0" y="155.0" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="9.2" fill="#73726D">Field · Depot · Vessel</text></g><line x1="482.5" y1="136.0" x2="510.5" y2="136.0" stroke="#282826" stroke-width="1"/><line x1="482.5" y1="136.0" x2="510.5" y2="136.0" stroke="#F4F1E9" stroke-width="1.3" stroke-dasharray="6 26" class="pkt-h ph-0"/><path d="M 505.5,132.5 L 510.5,136.0 L 505.5,139.5" fill="none" stroke="#AEACA6" stroke-width="1"/><g><rect x="510.5" y="94.0" width="200.5" height="84.0" rx="2" fill="#191916" stroke="#4B4A47" stroke-width="1"/><rect x="511.5" y="95.0" width="198.5" height="1.5" fill="#F4F1E9" class="st-bar sb-1"/><text x="524.5" y="115.0" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="9.5" fill="#73726D" letter-spacing="1.2">02 · WORKFLOW</text><text x="524.5" y="137.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="500" fill="#F4F1E9">Supply &amp; HSE</text><text x="524.5" y="155.0" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="9.2" fill="#73726D">Procurement · HR · PM</text></g><line x1="711.0" y1="136.0" x2="739.0" y2="136.0" stroke="#282826" stroke-width="1"/><line x1="711.0" y1="136.0" x2="739.0" y2="136.0" stroke="#F4F1E9" stroke-width="1.3" stroke-dasharray="6 26" class="pkt-h ph-1"/><path d="M 734.0,132.5 L 739.0,136.0 L 734.0,139.5" fill="none" stroke="#AEACA6" stroke-width="1"/><g><rect x="739.0" y="94.0" width="200.5" height="84.0" rx="2" fill="#111110" stroke="#282826" stroke-width="1"/><rect x="740.0" y="95.0" width="198.5" height="1.5" fill="#F4F1E9" class="st-bar sb-2"/><text x="753.0" y="115.0" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="9.5" fill="#73726D" letter-spacing="1.2">03 · CONTROL</text><text x="753.0" y="137.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="500" fill="#F4F1E9">Approval Gates</text><text x="753.0" y="155.0" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="9.2" fill="#73726D">Authority · Limits</text></g><line x1="939.5" y1="136.0" x2="967.5" y2="136.0" stroke="#282826" stroke-width="1"/><line x1="939.5" y1="136.0" x2="967.5" y2="136.0" stroke="#F4F1E9" stroke-width="1.3" stroke-dasharray="6 26" class="pkt-h ph-2"/><path d="M 962.5,132.5 L 967.5,136.0 L 962.5,139.5" fill="none" stroke="#AEACA6" stroke-width="1"/><g><rect x="967.5" y="94.0" width="200.5" height="84.0" rx="2" fill="#191916" stroke="#4B4A47" stroke-width="1"/><rect x="968.5" y="95.0" width="198.5" height="1.5" fill="#F4F1E9" class="st-bar sb-3"/><text x="981.5" y="115.0" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="9.5" fill="#73726D" letter-spacing="1.2">04 · LEDGER</text><text x="981.5" y="137.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="500" fill="#F4F1E9">Traceable Ops</text><text x="981.5" y="155.0" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="9.2" fill="#73726D">Compliance · Reports</text></g>
+</svg>

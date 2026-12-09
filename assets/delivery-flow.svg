@@ -7,11 +7,7 @@
         92% { opacity: 0.95; }
         100% { transform: translateX(1096.0px); opacity: 0; }
       }
-      @keyframes stepLit {
-        0%, 100% { fill: #73726D; }
-        8%, 16% { fill: #F4F1E9; }
-        26% { fill: #73726D; }
-      }
+      @keyframes stepLit { 0%, 100% { fill: #73726D; } 8%, 16% { fill: #F4F1E9; } 26% { fill: #73726D; } }
       .track-beam { animation: flowBeam 10.5s linear infinite; }
       .step-idx { animation: stepLit 10.5s ease-in-out infinite; }
       .si-0 { animation-delay: 0.00s; }

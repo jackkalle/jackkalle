@@ -1,11 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 288" width="1200" height="288" role="img" aria-label="Eight Engineering Principles">
   <defs>
     <style>
-      @keyframes ringCycle {
-        0%, 100% { opacity: 0; }
-        6%, 14% { opacity: 1; }
-        22% { opacity: 0; }
-      }
+      @keyframes ringCycle { 0%, 100% { opacity: 0; } 6%, 14% { opacity: 1; } 22% { opacity: 0; } }
       .ring-hi { animation: ringCycle 16s cubic-bezier(0.16,0.84,0.32,1) infinite; }
       .rh-0 { animation-delay: 0.0s; }
       .rh-1 { animation-delay: 2.0s; }

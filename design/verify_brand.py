@@ -79,9 +79,12 @@ def main() -> int:
         assert "§" not in text, f"Section symbol (§) forbidden in {sf.name}; use ASCII index (e.g. 01.1)"
         cleaned = text.replace("http://www.w3.org/2000/svg", "")
         assert "http://" not in cleaned and "https://" not in cleaned, f"External URL in {sf.name}"
-        found_hex = {m.lower() for m in re.findall(r"#[0-9a-fA-F]{3,8}\b", text)}
-        # Ignore SVG id fragments like href="#heroSealPath"
-        extra = {h for h in found_hex if len(h) in (4, 7, 9)} - allowed_hex
+        # Only inspect colour-bearing attributes/properties (ignores text like "case#104" and href fragments)
+        found_hex = {
+            m.lower()
+            for m in re.findall(r'(?:fill|stroke|stop-color|color)\s*[:=]\s*"?(#[0-9a-fA-F]{3,8})\b', text)
+        }
+        extra = found_hex - allowed_hex
         assert not extra, f"Off-brand hex colors in {sf.name}: {extra}"
 
     # 4. Anti-slop prose check on README.md

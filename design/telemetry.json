@@ -1,0 +1,96 @@
+{
+  "username": "jackkalle",
+  "synced_wat": "2026-12-09 12:52 WAT",
+  "source": "GITHUB REST API",
+  "public_repos": 137,
+  "original_repos": 9,
+  "followers": 4,
+  "total_stars": 26,
+  "total_forks": 1,
+  "active_languages": 3,
+  "languages": [
+    {
+      "name": "TypeScript",
+      "count": 5,
+      "pct": 71.4
+    },
+    {
+      "name": "Python",
+      "count": 1,
+      "pct": 14.3
+    },
+    {
+      "name": "JavaScript",
+      "count": 1,
+      "pct": 14.3
+    }
+  ],
+  "activity_series": [
+    3,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    6,
+    0,
+    2,
+    0,
+    4,
+    1
+  ],
+  "featured_repos": [
+    {
+      "name": "Knatsar-Antivirus",
+      "url": "https://github.com/jackkalle/Knatsar-Antivirus",
+      "description": "Secure Drive is an advanced open-source security tool designed to safeguard your system against malware and viruses. It offers a range of robust features including real-time scanning, comprehensive system scans, and individual file scans. These capabilities work together to ensure thorough protection for your system, enhancing its security.",
+      "fallback": "Security engineering and endpoint detection",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "updated": "2024-07-17"
+    },
+    {
+      "name": "Barter-Knatsar",
+      "url": "https://github.com/jackkalle/Barter-Knatsar",
+      "description": "Work in progress .  An advanced antivirus system with real-time protection, network monitoring, and threat detection capabilities.",
+      "fallback": "Exchange and transactional platform engineering",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "updated": "2025-06-01"
+    },
+    {
+      "name": "tarian",
+      "url": "https://github.com/jackkalle/tarian",
+      "description": "Cloud Native Applications running on Kubernetes from malicious attacks with pre-registered source",
+      "fallback": "Systems tooling and defensive infrastructure",
+      "language": "Go",
+      "stars": 0,
+      "forks": 0,
+      "updated": "2024-12-11"
+    },
+    {
+      "name": "unicorn",
+      "url": "https://github.com/jackkalle/unicorn",
+      "description": "Unicorn CPU emulator framework (ARM, AArch64, M68K, Mips, Sparc, X86)",
+      "fallback": "Full-stack application engineering",
+      "language": "C",
+      "stars": 0,
+      "forks": 0,
+      "updated": "2020-08-26"
+    }
+  ]
+}

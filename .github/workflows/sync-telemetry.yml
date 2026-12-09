@@ -1,0 +1,42 @@
+name: Sync Native GitHub Telemetry
+
+on:
+  schedule:
+    - cron: "0 6 * * *" # daily at 06:00 UTC (07:00 WAT)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout profile repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch GitHub native telemetry and rebuild SVGs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python design/sync_telemetry.py
+          python design/verify_brand.py
+
+      - name: Commit updated telemetry plates if changed
+        run: |
+          git config user.name "Jackson Kalle"
+          git config user.email "86107719+jackkalle@users.noreply.github.com"
+          git add design/telemetry.json assets/
+          if git diff --cached --quiet; then
+            echo "No telemetry changes to commit."
+          else
+            git commit -m "chore(telemetry): sync live GitHub activity and repo plates"
+            git push
+          fi
