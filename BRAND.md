@@ -6,7 +6,7 @@ This document locks the visual identity, typography, component grammar, SVG spec
 
 ---
 
-## §1. Design Thesis
+## 01. Design Thesis
 
 **Aesthetic Direction:** Monochrome Editorial Governance.  
 **World:** Archival paper ink on obsidian drafting stone, 1px architectural hairlines, Swiss typographic proportion, zero ornamental chrome.  
@@ -14,7 +14,7 @@ This document locks the visual identity, typography, component grammar, SVG spec
 
 ---
 
-## §2. Locked Color Ramp
+## 02. Locked Color Ramp
 
 Derived strictly from one warm-obsidian and archival-bone monochrome ramp. No secondary hues, no purple/blue gradients, no pure `#000000`, no harsh `#FFFFFF`.
 
@@ -33,7 +33,7 @@ Derived strictly from one warm-obsidian and archival-bone monochrome ramp. No se
 
 ---
 
-## §3. Locked Typography
+## 03. Locked Typography
 
 Maximum two families. Zero external webfont fetches required for GitHub or offline rendering.
 
@@ -45,29 +45,29 @@ Maximum two families. Zero external webfont fetches required for GitHub or offli
   - Headline emphasis: normal style in `--ink-45` (never italic, never gradient text)
 - **Technical Metadata (`--font-mono`):** `'SF Mono', 'Roboto Mono', 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace`
   - Eyebrows: `11px`, uppercase, `letter-spacing: 0.16em`, `--ink-45`
-  - Section references: `§1.1`, `Part I / V`, zero-padded indices `01`-`08`
+  - Section references: zero-padded ASCII indices `01.1`, `01.1 - 01.6`, `Part I / VII` (no `§` glyph)
   - Metrics and figures: `tabular-nums`
 
 ---
 
-## §4. Signature Visual Patterns
+## 04. Signature Visual Patterns
 
 All visual assets (HTML/CSS and self-hosted SVGs) use only these structural primitives:
 
 1. **Architectural Background Grid:** `1px` `--line-soft` horizontal and vertical rules faded through an elliptical radial mask.
 2. **Corner Crosshairs (`.xhair`):** `13x13px` registration marks (`1px` stroke in `--ink-45` at `55%` opacity) anchored to frame corners.
-3. **Topline Section Rule (`.topline`):** Left `[1.4px icon] LABEL` · center `1px` hairline rule · right `§REF`.
+3. **Topline Section Rule (`.topline`):** Left `[1.4px icon] LABEL` · center `1px` hairline rule · right `01.1 - 01.6` index range.
 4. **Rotating Circular Seal (`.seal`):** Twin concentric hairline rings (`r=58`, `r=46`), circular rotating mono `<textPath>` (`34s linear infinite`), version and year centered.
 5. **1px Hairline Cell Grids (`.grid`):** Crisp `1px` `--line-soft` gaps, `rx="2"` outer corners, zero drop shadows, surface elevation only via `--bg` to `--bg-2`.
 6. **Horizontal Numbered Process Flow (`.flow`):** Top `1px` `--line-strong` track, rotated 45-degree chevron arrows, zero-padded mono step indices.
-7. **Dual-Register Redline Callout (`.redline`):** Bordered specification frame pairing a formal rule (`§`) with its direct plain-English operational consequence.
+7. **Dual-Register Redline Callout (`.redline`):** Bordered specification frame pairing a formal rule index (`01.1`) with its direct plain-English operational consequence.
 8. **Severity Ring Gauges (`.gauge`):** `52px` thin circular ring with mono code (`P1`-`P4`); P1 carries `--ink` border, P2-P4 carry `--line-strong`.
 9. **Geometric Line Icons:** `24x24` viewBox, `fill="none"`, `stroke-width="1.4"`, monochrome ink only.
 10. **Live Status Stamp:** `6px` circular dot (`pulse 2.6s ease-in-out infinite`) paired with `IN FORCE` / version / `WAT` metadata.
 
 ---
 
-## §5. GitHub & Zero Third-Party Rule
+## 05. GitHub & Zero Third-Party Rule
 
 All GitHub profile and repository visual assets must render natively from the repository without external runtime services:
 
@@ -76,7 +76,7 @@ All GitHub profile and repository visual assets must render natively from the re
 
 ---
 
-## §6. Editorial Voice & Anti-Slop Gate
+## 06. Editorial Voice & Anti-Slop Gate
 
 - Lead with concrete mechanisms, systems, and verified facts only. Remove any unverified experience durations, revenue percentages, or undisclosed client claims.
 - Label major initiatives accurately (`Concept`, `Research`, `Prototype`, `In Development`, `Direction`, or `Active Delivery`).

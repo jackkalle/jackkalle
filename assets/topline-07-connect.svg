@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 40" width="1200" height="40" role="img" aria-label="PART VII — COLLABORATION &amp; RECORD §7.1 – 7.3">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 40" width="1200" height="40" role="img" aria-label="PART VII / COLLABORATION &amp; RECORD 07.1 - 07.3">
   <defs>
     <style>
       @keyframes ruleScan_p7 {
         0% { transform: translateX(0px); opacity: 0; }
         12% { opacity: 0.85; }
         88% { opacity: 0.85; }
-        100% { transform: translateX(720.6px); opacity: 0; }
+        100% { transform: translateX(712.8px); opacity: 0; }
       }
       .scan-p7 { animation: ruleScan_p7 9.4s cubic-bezier(0.16,0.84,0.32,1) infinite; }
       @media (prefers-reduced-motion: reduce) {
@@ -13,15 +13,15 @@
       }
     </style>
     <clipPath id="clip_p7">
-      <rect x="319.4" y="16" width="764.6" height="8"/>
+      <rect x="319.4" y="16" width="756.8" height="8"/>
     </clipPath>
   </defs>
   <rect x="0.5" y="0.5" width="1199" height="39" rx="2" fill="#0A0A09" stroke="#1B1B19" stroke-width="1"/>
   <g transform="translate(16.0,12.0) scale(0.6250)" fill="none" stroke="#73726D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="M4 6.5l8 6.5 8-6.5"/></g>
-  <text x="40" y="23.5" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#73726D" letter-spacing="1.4">PART VII — COLLABORATION &amp; RECORD</text>
-  <line x1="319.4" y1="20" x2="1084.0" y2="20" stroke="#282826" stroke-width="1"/>
+  <text x="40" y="23.5" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#73726D" letter-spacing="1.4">PART VII / COLLABORATION &amp; RECORD</text>
+  <line x1="319.4" y1="20" x2="1076.2" y2="20" stroke="#282826" stroke-width="1"/>
   <g clip-path="url(#clip_p7)">
     <rect x="319.4" y="19.25" width="44" height="1.5" fill="#F4F1E9" class="scan-p7"/>
   </g>
-  <text x="1182" y="23.5" text-anchor="end" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#73726D" letter-spacing="1.2">§7.1 – 7.3</text>
+  <text x="1182" y="23.5" text-anchor="end" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#73726D" letter-spacing="1.2">07.1 - 07.3</text>
 </svg>

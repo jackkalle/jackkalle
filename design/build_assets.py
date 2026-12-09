@@ -301,7 +301,7 @@ def build_capabilities_grid() -> str:
     items = [
         (
             "scale",
-            "§1.1",
+            "01.1",
             "01 / ACCOUNTABILITY",
             "Operational Accountability",
             "Move from informal handoffs to structured",
@@ -310,7 +310,7 @@ def build_capabilities_grid() -> str:
         ),
         (
             "branch",
-            "§1.2",
+            "01.2",
             "02 / AUTOMATION",
             "Enterprise Automation",
             "Connect finance, inventory, POS, assets, and",
@@ -319,7 +319,7 @@ def build_capabilities_grid() -> str:
         ),
         (
             "shield",
-            "§1.3",
+            "01.3",
             "03 / SECURITY",
             "Security-First Engineering",
             "Threat modelling, least-privilege IAM, API",
@@ -328,7 +328,7 @@ def build_capabilities_grid() -> str:
         ),
         (
             "file",
-            "§1.4",
+            "01.4",
             "04 / FORENSICS",
             "Digital Forensics & Integrity",
             "Evidence-aware timelines, hash integrity,",
@@ -337,7 +337,7 @@ def build_capabilities_grid() -> str:
         ),
         (
             "layers",
-            "§1.5",
+            "01.5",
             "05 / ARCHITECTURE",
             "Systems & Infrastructure",
             "Maintainable backend architecture, data",
@@ -346,7 +346,7 @@ def build_capabilities_grid() -> str:
         ),
         (
             "database",
-            "§1.6",
+            "01.6",
             "06 / PRACTICAL AI",
             "Governed AI Workflows",
             "Document extraction, anomaly triage, and",
@@ -408,7 +408,7 @@ def build_solutions_blueprint() -> str:
     w, h = 1200, 350
     cards = [
         (
-            "§2.1",
+            "02.1",
             "ACTIVE DELIVERY",
             "Enterprise Ops",
             "& Automation",
@@ -418,7 +418,7 @@ def build_solutions_blueprint() -> str:
             True,
         ),
         (
-            "§2.2",
+            "02.2",
             "DIRECTION",
             "Mop Marine",
             "Operations Suite",
@@ -428,7 +428,7 @@ def build_solutions_blueprint() -> str:
             False,
         ),
         (
-            "§2.3",
+            "02.3",
             "INITIATIVE",
             "MedSynse",
             "Digital Health",
@@ -438,7 +438,7 @@ def build_solutions_blueprint() -> str:
             False,
         ),
         (
-            "§2.4",
+            "02.4",
             "INITIATIVE",
             "NAFDAS",
             "Safety Systems",
@@ -448,7 +448,7 @@ def build_solutions_blueprint() -> str:
             False,
         ),
         (
-            "§2.5",
+            "02.5",
             "RESEARCH",
             "Forensics, Intel",
             "& Audit Design",
@@ -526,7 +526,7 @@ def build_solutions_blueprint() -> str:
   <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="2" fill="{BG}" stroke="{LINE}" stroke-width="1"/>
   <rect x="1" y="1" width="{w - 2}" height="38" fill="{BG2}"/>
   <line x1="0" y1="39" x2="{w}" y2="39" stroke="{LINE_SOFT}" stroke-width="1"/>
-  <text x="24" y="24" font-family="{esc(FONT_MONO)}" font-size="10.5" fill="{INK70}" letter-spacing="1.4">§2.1–2.5  SOLUTION ARCHITECTURE &amp; RESEARCH DIRECTIONS</text>
+  <text x="24" y="24" font-family="{esc(FONT_MONO)}" font-size="10.5" fill="{INK70}" letter-spacing="1.4">02.1-02.5  /  SOLUTION ARCHITECTURE &amp; RESEARCH DIRECTIONS</text>
   <text x="{w - 24}" y="24" text-anchor="end" font-family="{esc(FONT_MONO)}" font-size="9.5" fill="{INK45}" letter-spacing="1.1">STATUS ACCURATELY LABELLED PER REPOSITORY</text>
 
   {crosshair(12, 50)}
@@ -670,7 +670,7 @@ def build_delivery_flow() -> str:
   </defs>
   <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="2" fill="{BG2}" stroke="{LINE}" stroke-width="1"/>
   <text x="36" y="32" font-family="{esc(FONT_MONO)}" font-size="10.5" fill="{INK45}" letter-spacing="1.6">HOW I APPROACH A PROJECT</text>
-  <text x="{w - 36}" y="32" text-anchor="end" font-family="{esc(FONT_MONO)}" font-size="10" fill="{INK25}" letter-spacing="1.2">§4.1 – 4.7  ·  SEVEN GOVERNED STAGES</text>
+  <text x="{w - 36}" y="32" text-anchor="end" font-family="{esc(FONT_MONO)}" font-size="10" fill="{INK25}" letter-spacing="1.2">04.1 - 04.7  ·  SEVEN GOVERNED STAGES</text>
   {''.join(items)}
   <rect x="{margin}" y="{track_y - 1}" width="32" height="2" fill="{INK}" class="track-beam"/>
 </svg>
@@ -733,7 +733,7 @@ def build_tech_ledger() -> str:
   <rect x="1" y="188" width="{w - 2}" height="43" fill="{BG2}"/>
   <line x1="0" y1="188" x2="{w}" y2="188" stroke="{LINE}" stroke-width="1"/>
   <text x="24" y="213.5" font-family="{esc(FONT_MONO)}" font-size="9.5" fill="{INK45}" letter-spacing="1.2">WORKING TOOLKIT — SELECTED BY PROJECT REQUIREMENTS, TEAM CAPABILITY, AND LONG-TERM MAINTAINABILITY</text>
-  <text x="{w - 24}" y="213.5" text-anchor="end" font-family="{esc(FONT_MONO)}" font-size="9.5" fill="{INK25}" letter-spacing="1.0">§5.1–5.4</text>
+  <text x="{w - 24}" y="213.5" text-anchor="end" font-family="{esc(FONT_MONO)}" font-size="9.5" fill="{INK25}" letter-spacing="1.0">05.1 - 05.4</text>
 </svg>
 """
 
@@ -877,19 +877,19 @@ def main() -> None:
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     outputs: dict[str, str] = {
         "hero-masthead.svg": build_hero_masthead(),
-        "topline-01-practice.svg": build_topline("shield", "PART I — CAPABILITIES & PRACTICE", "§1.1 – 1.6", "p1", 9.0),
+        "topline-01-practice.svg": build_topline("shield", "PART I / CAPABILITIES & PRACTICE", "01.1 - 01.6", "p1", 9.0),
         "capabilities-grid.svg": build_capabilities_grid(),
-        "topline-02-solutions.svg": build_topline("layers", "PART II — SELECTED WORK & SOLUTIONS", "§2.1 – 2.5", "p2", 9.5),
+        "topline-02-solutions.svg": build_topline("layers", "PART II / SELECTED WORK & SOLUTIONS", "02.1 - 02.5", "p2", 9.5),
         "solutions-blueprint.svg": build_solutions_blueprint(),
-        "topline-03-principles.svg": build_topline("lock", "PART III — ENGINEERING PRINCIPLES", "§3.1 – 3.8", "p3", 10.0),
+        "topline-03-principles.svg": build_topline("lock", "PART III / ENGINEERING PRINCIPLES", "03.1 - 03.8", "p3", 10.0),
         "principles-matrix.svg": build_principles_matrix(),
-        "topline-04-approach.svg": build_topline("branch", "PART IV — DELIVERY METHODOLOGY", "§4.1 – 4.7", "p4", 9.2),
+        "topline-04-approach.svg": build_topline("branch", "PART IV / DELIVERY METHODOLOGY", "04.1 - 04.7", "p4", 9.2),
         "delivery-flow.svg": build_delivery_flow(),
-        "topline-05-stack.svg": build_topline("stack", "PART V — WORKING TECHNOLOGY TOOLKIT", "§5.1 – 5.4", "p5", 9.8),
+        "topline-05-stack.svg": build_topline("stack", "PART V / WORKING TECHNOLOGY TOOLKIT", "05.1 - 05.4", "p5", 9.8),
         "tech-ledger.svg": build_tech_ledger(),
-        "topline-06-roadmap.svg": build_topline("globe", "PART VI — 2027 DIRECTION & SECTORS", "§6.1 – 6.8", "p6", 10.2),
+        "topline-06-roadmap.svg": build_topline("globe", "PART VI / 2027 DIRECTION & SECTORS", "06.1 - 06.8", "p6", 10.2),
         "roadmap-2027.svg": build_roadmap_2027(),
-        "topline-07-connect.svg": build_topline("mail", "PART VII — COLLABORATION & RECORD", "§7.1 – 7.3", "p7", 9.4),
+        "topline-07-connect.svg": build_topline("mail", "PART VII / COLLABORATION & RECORD", "07.1 - 07.3", "p7", 9.4),
         "footer-colophon.svg": build_footer_colophon(),
     }
 

@@ -48,7 +48,8 @@ def main() -> int:
         assert src.startswith("./assets/") and src.endswith(".svg"), f"Non-local image: {src}"
         assert (ROOT / src[2:]).exists(), f"Missing referenced asset: {src}"
 
-    # 2. Zero forbidden 3rd-party hosts in README.md
+    # 2. Zero forbidden 3rd-party hosts or unwanted section-sign glyphs in README.md
+    assert "§" not in readme, "Section symbol (§) forbidden in README.md; use ASCII index (e.g. 01.1)"
     for host in FORBIDDEN_HOSTS:
         assert host not in readme, f"Forbidden 3rd-party host in README.md: {host}"
 
@@ -75,6 +76,7 @@ def main() -> int:
         assert "<script" not in text.lower(), f"<script> forbidden in {sf.name}"
         assert "@keyframes" in text, f"Missing CSS animation in {sf.name}"
         assert "prefers-reduced-motion" in text, f"Missing reduced-motion guard in {sf.name}"
+        assert "§" not in text, f"Section symbol (§) forbidden in {sf.name}; use ASCII index (e.g. 01.1)"
         cleaned = text.replace("http://www.w3.org/2000/svg", "")
         assert "http://" not in cleaned and "https://" not in cleaned, f"External URL in {sf.name}"
         found_hex = {m.lower() for m in re.findall(r"#[0-9a-fA-F]{3,8}\b", text)}

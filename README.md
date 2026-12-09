@@ -38,18 +38,18 @@ Organisations come to Kalle LLC to replace informal, person-dependent workflows 
 <br/>
 
 <details open>
-<summary><strong><code>§1.1-1.6</code> Practice scope and control specifications</strong></summary>
+<summary><strong><code>01.1-01.6</code> Practice scope and control specifications</strong></summary>
 
 <br/>
 
 | Ref | Practice area | Concrete capabilities | Operational guard |
 | :---: | :--- | :--- | :--- |
-| `§1.1` | **Operational accountability** | Role-based approval hierarchies, traceable action records, exception handling, management dashboards, separation of duties, reconciliation workflows. | Built for reliable institutional control and clear ownership rather than surveillance. |
-| `§1.2` | **Enterprise automation** | Finance and payment reconciliation, inventory and procurement, POS and order management, staff attendance and approvals, asset registers, cross-system APIs. | Examine process controls and failure points before automating anything. |
-| `§1.3` | **Security-first engineering** | Threat modelling, attack-surface review, secure API design, least-privilege IAM, authentication and secrets hygiene, input validation, backup and recovery readiness. | Security is an architectural requirement from the start, never a final checklist. |
-| `§1.4` | **Digital forensics &amp; integrity** | Evidence-aware event timelines, metadata preservation, hash-based integrity checks, chain-of-custody structure, cross-system incident reconstruction. | Evidence handling stays proportionate, lawful, and privacy-aware; auditability must be engineered and tested. |
-| `§1.5` | **Systems &amp; infrastructure** | Application and backend architecture, database modelling, API integration, cloud and server deployment, CI/CD, observability, operational handover documentation. | Prefer understandable, observable, maintainable architectures over unnecessary complexity. |
-| `§1.6` | **AI-assisted workflows** | Document extraction, classification and summarisation, anomaly triage, natural-language workflow queries, internal knowledge retrieval, assisted reporting. | High-impact AI outputs require human review, testing, and clear correction paths. |
+| `01.1` | **Operational accountability** | Role-based approval hierarchies, traceable action records, exception handling, management dashboards, separation of duties, reconciliation workflows. | Built for reliable institutional control and clear ownership rather than surveillance. |
+| `01.2` | **Enterprise automation** | Finance and payment reconciliation, inventory and procurement, POS and order management, staff attendance and approvals, asset registers, cross-system APIs. | Examine process controls and failure points before automating anything. |
+| `01.3` | **Security-first engineering** | Threat modelling, attack-surface review, secure API design, least-privilege IAM, authentication and secrets hygiene, input validation, backup and recovery readiness. | Security is an architectural requirement from the start, never a final checklist. |
+| `01.4` | **Digital forensics &amp; integrity** | Evidence-aware event timelines, metadata preservation, hash-based integrity checks, chain-of-custody structure, cross-system incident reconstruction. | Evidence handling stays proportionate, lawful, and privacy-aware; auditability must be engineered and tested. |
+| `01.5` | **Systems &amp; infrastructure** | Application and backend architecture, database modelling, API integration, cloud and server deployment, CI/CD, observability, operational handover documentation. | Prefer understandable, observable, maintainable architectures over unnecessary complexity. |
+| `01.6` | **AI-assisted workflows** | Document extraction, classification and summarisation, anomaly triage, natural-language workflow queries, internal knowledge retrieval, assisted reporting. | High-impact AI outputs require human review, testing, and clear correction paths. |
 
 </details>
 
@@ -84,7 +84,7 @@ Each initiative below reflects an active engineering area, product direction, or
 <br/>
 
 <details open>
-<summary><strong><code>§2.1</code> Enterprise Operations &amp; Automation</strong> &nbsp;<code>[ACTIVE DELIVERY]</code></summary>
+<summary><strong><code>02.1</code> Enterprise Operations &amp; Automation</strong> &nbsp;<code>[ACTIVE DELIVERY]</code></summary>
 
 <br/>
 
@@ -99,7 +99,7 @@ Integrated operational software for environments where finance, inventory, sales
 </details>
 
 <details>
-<summary><strong><code>§2.2</code> Mop Marine Operations Suite</strong> &nbsp;<code>[PLATFORM DIRECTION]</code></summary>
+<summary><strong><code>02.2</code> Mop Marine Operations Suite</strong> &nbsp;<code>[PLATFORM DIRECTION]</code></summary>
 
 <br/>
 
@@ -111,7 +111,7 @@ Enterprise operations platform direction targeting oil and gas, maritime, mining
 </details>
 
 <details>
-<summary><strong><code>§2.3</code> MedSynse</strong> &nbsp;<code>[INITIATIVE]</code></summary>
+<summary><strong><code>02.3</code> MedSynse</strong> &nbsp;<code>[INITIATIVE]</code></summary>
 
 <br/>
 
@@ -122,7 +122,7 @@ Digital health platform initiative focused on expanding access to medical servic
 </details>
 
 <details>
-<summary><strong><code>§2.4</code> NAFDAS</strong> &nbsp;<code>[INITIATIVE]</code></summary>
+<summary><strong><code>02.4</code> NAFDAS</strong> &nbsp;<code>[INITIATIVE]</code></summary>
 
 <br/>
 
@@ -133,7 +133,7 @@ Fire detection and alarm systems initiative centered on safety and physical-digi
 </details>
 
 <details>
-<summary><strong><code>§2.5</code> Digital Forensics, Intelligence &amp; Audit Research</strong> &nbsp;<code>[RESEARCH]</code></summary>
+<summary><strong><code>02.5</code> Digital Forensics, Intelligence &amp; Audit Research</strong> &nbsp;<code>[RESEARCH]</code></summary>
 
 <br/>
 
@@ -201,7 +201,7 @@ Tools are chosen per engagement based on system requirements, team capability, o
 <br/>
 
 <details>
-<summary><strong><code>§5.5</code> Core areas of practice (11 disciplines)</strong></summary>
+<summary><strong><code>05.5</code> Core areas of practice (11 disciplines)</strong></summary>
 
 <br/>
 
