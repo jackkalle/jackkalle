@@ -1,563 +1,249 @@
-<!-- ═══════════════════════════════════════════════════════════════════════════ -->
-<!--                        JACKSON KALLE — GITHUB PROFILE                    -->
-<!--     Systems Architect | Security & Digital Forensics Engineer             -->
-<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!-- KALLE LLC / JACKSON KALLE :: MONOCHROME EDITORIAL PROFILE (2027 EDITION) -->
+<!-- Zero third-party runtime assets. All animated SVG plates built from design/tokens.json -->
 
 <div align="center">
-
-<!-- NEURAL NETWORK ANIMATED BANNER -->
-<img src="./assets/neural-banner.svg" width="100%" alt="Jackson Kalle — Systems Architect | Security & Digital Forensics Engineer" />
-
-<!-- AI BRAIN CIRCUIT ANIMATION -->
-<img src="./assets/ai-brain-circuit.svg" width="100%" alt="Neural Network Activity" />
-
+  <img src="./assets/hero-masthead.svg" width="100%" alt="Jackson Kalle, Systems Architect, Security and Digital Forensics Engineer, and Enterprise Automation Strategist at Kalle LLC" />
 </div>
 
-<!-- ═══════════════════════════ HERO SECTION ════════════════════════════════ -->
-
-<div align="center">
-
-<table>
-<tr>
-<td width="200" align="center">
-
-<img src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Jackson_Kaalenebari_Kalle.jpg" width="160" style="border-radius:12px" alt="Jackson Kalle" />
-
-<br/><br/>
-
-[![Website](https://img.shields.io/badge/kalle.llc-0d1117?style=flat-square&logo=safari&logoColor=58a6ff)](http://kalle.llc)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0d1117?style=flat-square&logo=linkedin&logoColor=0A66C2)](https://www.linkedin.com/in/jackson-kalle/)
-[![X](https://img.shields.io/badge/@jackkalle-0d1117?style=flat-square&logo=x&logoColor=white)](https://x.com/jackkalle)
-
-</td>
-<td>
-
-## Jackson Kalle
-
-![Role](https://img.shields.io/badge/Systems_Architect-58a6ff?style=flat-square&logo=diagramsdotnet&logoColor=white)
-![Role](https://img.shields.io/badge/Security_Engineer-da3633?style=flat-square&logo=hackerone&logoColor=white)
-![Role](https://img.shields.io/badge/Digital_Forensics-8957e5?style=flat-square&logo=hackthebox&logoColor=white)
-
-**Kalle Group Technology** · Nigeria
-
-Infrastructure-grade systems for institutional trust, operational control, and digital sovereignty.
+<p align="center">
+  <a href="https://kalle.llc"><code>kalle.llc</code></a> &nbsp;&middot;&nbsp;
+  <a href="https://github.com/jackkalle"><code>github.com/jackkalle</code></a> &nbsp;&middot;&nbsp;
+  <a href="mailto:work@kalle.llc"><code>work@kalle.llc</code></a> &nbsp;&middot;&nbsp;
+  <a href="./BRAND.md"><code>Brand Lock</code></a> &nbsp;&middot;&nbsp;
+  <a href="./design/tokens.json"><code>Tokens</code></a>
+</p>
 
 <br/>
 
-[![GitHub followers](https://img.shields.io/github/followers/jackkalle?style=flat-square&logo=github&logoColor=white&labelColor=0d1117&color=1f6feb)](https://github.com/jackkalle?tab=followers)
-[![GitHub stars](https://img.shields.io/github/stars/jackkalle?style=flat-square&logo=github&logoColor=white&labelColor=0d1117&color=238636)](https://github.com/jackkalle?tab=stars)
-[![Profile Views](https://komarev.com/ghpvc/?username=jackkalle&style=flat-square&color=1f6feb&label=VIEWS)](https://github.com/jackkalle)
-[![Instagram](https://img.shields.io/badge/Instagram-0d1117?style=flat-square&logo=instagram&logoColor=E4405F)](https://instagram.com/jackkalle)
-[![Facebook](https://img.shields.io/badge/Facebook-0d1117?style=flat-square&logo=facebook&logoColor=1877F2)](https://web.facebook.com/Jackkalleofficial)
+## Engineering accountable, verifiable, and controllable systems
 
-</td>
-</tr>
-</table>
+Jackson Kalle is a Nigerian systems architect, security and digital forensics engineer, full-stack developer, and technology consultant at Kalle LLC. The work sits where software engineering, cybersecurity, enterprise operations, automation, and institutional technology meet.
 
-<!-- ANIMATED TYPING -->
-<a href="https://github.com/jackkalle">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=3000&pause=1000&color=58A6FF&center=true&vCenter=true&multiline=true&repeat=true&width=700&height=80&lines=%E2%96%B6+Designing+Abuse-Resistant%2C+Audit-Ready+Systems;%E2%96%B6+Infrastructure-Grade+Architecture+for+Institutions;%E2%96%B6+Zero+Trust+%7C+Auditability+by+Design+%7C+Digital+Sovereignty" alt="Typing SVG" />
-</a>
+> **Central principle:** Technology should make responsibility visible, processes verifiable, and operations controllable.
 
-</div>
-
-<!-- ═══════════════════════ METRICS DASHBOARD ═══════════════════════════════ -->
-
-<img src="./assets/neural-divider.svg" width="100%" alt="divider"/>
-
-<div align="center">
-
-<table>
-<tr>
-<td align="center" width="25%">
-
-<img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=clockify&logoColor=58a6ff" height="24" />
-
-### 13+
-**Years of Experience**
-<br/><sub>Systems Architecture &<br/>Security Engineering</sub>
-
-</td>
-<td align="center" width="25%">
-
-<img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=simpleanalytics&logoColor=3fb950" height="24" />
-
-### 45%
-**Revenue Impact**
-<br/><sub>Proven business results<br/>through automation</sub>
-
-</td>
-<td align="center" width="25%">
-
-<img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=databricks&logoColor=da3633" height="24" />
-
-### Multi
-**Industry Deployments**
-<br/><sub>Enterprise · Government<br/>· Law Enforcement</sub>
-
-</td>
-<td align="center" width="25%">
-
-<img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=fortinet&logoColor=8957e5" height="24" />
-
-### 4
-**Flagship Systems**
-<br/><sub>RIAPS · Crime Index<br/>· Audit Engine · EAE</sub>
-
-</td>
-</tr>
-</table>
-
-</div>
-
-<!-- ═══════════════════════ ABOUT + PHILOSOPHY ══════════════════════════════ -->
-
-<img src="./assets/neural-divider.svg" width="100%" alt="divider"/>
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-## <img src="https://img.shields.io/badge/ABOUT-0d1117?style=flat-square&logo=aboutdotme&logoColor=58a6ff" height="24" /> &nbsp;About Me
-
-| | |
-|:--|:--|
-| <img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=fortinet&logoColor=58a6ff" height="14" /> **Company** | Kalle Group Technology |
-| <img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=googlemaps&logoColor=58a6ff" height="14" /> **Location** | Nigeria |
-| <img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=target&logoColor=58a6ff" height="14" /> **Focus** | Infrastructure-grade systems for institutional trust, operational control, and digital sovereignty |
-| <img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=clockify&logoColor=58a6ff" height="14" /> **Experience** | **13+ Years** — Architecture & Security |
-| <img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=simpleanalytics&logoColor=58a6ff" height="14" /> **Impact** | Revenue impact up to **45%** |
+A serious system does more than log that an event occurred. Where appropriate, it establishes who initiated an action, what changed, when it happened, which authority permitted it, what evidence supports it, and what follow-up is required.
 
 <br/>
 
-![Enterprise](https://img.shields.io/badge/Enterprise-161b22?style=flat-square&logo=databricks&logoColor=58a6ff)
-![Law Enforcement](https://img.shields.io/badge/Law_Enforcement-161b22?style=flat-square&logo=opensourcehardware&logoColor=58a6ff)
-![Government](https://img.shields.io/badge/Government-161b22?style=flat-square&logo=cloudflare&logoColor=58a6ff)
-![Financial](https://img.shields.io/badge/Financial-161b22?style=flat-square&logo=stripe&logoColor=58a6ff)
+<img src="./assets/topline-01-practice.svg" width="100%" alt="Part I: Capabilities and Practice, sections 1.1 to 1.6" />
 
-> *"Systems fail where control is weak."*
-> — Building systems that eliminate blind spots, enforce accountability, and withstand adversarial conditions.
+## What does Jackson Kalle help organisations achieve?
 
-</td>
-<td width="50%" valign="top">
+Organisations come to Kalle LLC to replace informal, person-dependent workflows with dependable software, controlled access, auditable records, and measurable operational visibility.
 
-## <img src="https://img.shields.io/badge/SECURITY_PHILOSOPHY-0d1117?style=flat-square&logo=springsecurity&logoColor=58a6ff" height="24" /> &nbsp;Security Philosophy
+<br/>
 
-| Principle | Description |
-|:---------:|:------------|
-| <img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=letsencrypt&logoColor=FFD700" height="16" /> **Zero Trust** | Never trust, always verify — every request, every user, every device |
-| <img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=readthedocs&logoColor=8AC926" height="16" /> **Auditability** | Every action logged, every state change traceable, every decision accountable |
-| <img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=bitwarden&logoColor=FF6B6B" height="16" /> **Abuse-Resistance** | Systems designed for misuse scenarios — built to withstand the worst case |
-| <img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=datadog&logoColor=6C63FF" height="16" /> **Monitoring** | Real-time visibility into system health, threat landscape, and integrity |
+<img src="./assets/capabilities-grid.svg" width="100%" alt="Six core practice pillars: Operational Accountability, Enterprise Automation, Security-First Engineering, Digital Forensics and Integrity, Systems and Infrastructure, and Governed AI Workflows" />
 
-</td>
-</tr>
-</table>
-
-<!-- ═════════════════════════ CORE DOMAINS ══════════════════════════════════ -->
-
-<img src="./assets/neural-divider.svg" width="100%" alt="divider"/>
-
-## <img src="https://img.shields.io/badge/CORE_DOMAINS-0d1117?style=flat-square&logo=blueprint&logoColor=58a6ff" height="28" alt="domains" /> &nbsp;Core Domains
-
-<table>
-<tr>
-<td width="50%">
-
-### <img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=diagramsdotnet&logoColor=58a6ff" height="20" /> Systems Architecture
-Engineering resilient systems designed for **scale**, **failure tolerance**, and **adversarial environments**. Every component is built to operate under pressure with zero single points of failure.
-
-</td>
-<td width="50%">
-
-### <img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=hackerone&logoColor=58a6ff" height="20" /> Cybersecurity & Digital Forensics
-Building systems capable of **traceability**, **evidence preservation**, and **post-incident reconstruction**. From threat hunting to courtroom-ready audit trails.
-
-</td>
-</tr>
-<tr>
-<td width="50%">
-
-### <img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=ansible&logoColor=58a6ff" height="20" /> Infrastructure Automation
-Replacing manual operations with **controlled**, **monitored**, and **auditable** system flows. Automating the critical — with human oversight where it matters.
-
-</td>
-<td width="50%">
-
-### <img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=fortinet&logoColor=58a6ff" height="20" /> Institutional Systems Engineering
-Developing platforms for **law enforcement**, **enterprises**, and **regulated environments** where accountability and compliance are non-negotiable.
-
-</td>
-</tr>
-</table>
-
-<!-- ═══════════════════ SIGNATURE SYSTEMS ═══════════════════════════════════ -->
-
-<img src="./assets/neural-divider.svg" width="100%" alt="divider"/>
-
-## <img src="https://img.shields.io/badge/SIGNATURE_SYSTEMS-0d1117?style=flat-square&logo=turborepo&logoColor=58a6ff" height="28" alt="systems" /> &nbsp;Signature Systems
+<br/>
 
 <details open>
-<summary><h3><img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=openai&logoColor=58a6ff" height="20" /> RIAPS — Reputation Intelligence & Authority Preservation System</h3></summary>
+<summary><strong><code>§1.1-1.6</code> Practice scope and control specifications</strong></summary>
 
 <br/>
 
-> Forensic-grade reputation intelligence infrastructure for identity trustworthiness evaluation, manipulation detection, and long-term authority integrity.
+| Ref | Practice area | Concrete capabilities | Operational guard |
+| :---: | :--- | :--- | :--- |
+| `§1.1` | **Operational accountability** | Role-based approval hierarchies, traceable action records, exception handling, management dashboards, separation of duties, reconciliation workflows. | Built for reliable institutional control and clear ownership rather than surveillance. |
+| `§1.2` | **Enterprise automation** | Finance and payment reconciliation, inventory and procurement, POS and order management, staff attendance and approvals, asset registers, cross-system APIs. | Examine process controls and failure points before automating anything. |
+| `§1.3` | **Security-first engineering** | Threat modelling, attack-surface review, secure API design, least-privilege IAM, authentication and secrets hygiene, input validation, backup and recovery readiness. | Security is an architectural requirement from the start, never a final checklist. |
+| `§1.4` | **Digital forensics &amp; integrity** | Evidence-aware event timelines, metadata preservation, hash-based integrity checks, chain-of-custody structure, cross-system incident reconstruction. | Evidence handling stays proportionate, lawful, and privacy-aware; auditability must be engineered and tested. |
+| `§1.5` | **Systems &amp; infrastructure** | Application and backend architecture, database modelling, API integration, cloud and server deployment, CI/CD, observability, operational handover documentation. | Prefer understandable, observable, maintainable architectures over unnecessary complexity. |
+| `§1.6` | **AI-assisted workflows** | Document extraction, classification and summarisation, anomaly triage, natural-language workflow queries, internal knowledge retrieval, assisted reporting. | High-impact AI outputs require human review, testing, and clear correction paths. |
 
-**Core Modules:**
+</details>
 
-| Module | Capability |
-|--------|-----------|
-| <img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=neo4j&logoColor=4581C3" height="16" /> **Identity Graph Engine** | Relational identity maps (BVN, NIN, CAC, digital footprints) • Detects aliasing & identity overlap • Graph-based anomaly detection |
-| <img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=grafana&logoColor=F46800" height="16" /> **Reputation Scoring Engine** | Multi-factor behavioral, transactional & historical scoring • Weighted scoring with decay functions |
-| <img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=crowdstrike&logoColor=FF0000" height="16" /> **Threat Intelligence Layer** | Impersonation detection • Coordinated reputation attack monitoring • Abnormal visibility spike analysis |
-| <img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=elastic&logoColor=005571" height="16" /> **Audit & Forensic Layer** | Immutable logs • Timeline reconstruction • Evidence export for legal proceedings |
+<br/>
 
-**Architecture:**
+### Organisational problems and engineering responses
 
-```mermaid
-graph LR
-    A[External Data Sources] --> B[Ingestion Layer]
-    B --> C[Data Normalization]
-    C --> D[Identity Graph DB]
-    D --> E[Correlation Engine]
-    E --> F[Reputation Scoring]
-    F --> G[Risk Engine]
-    G --> H[Alert Service]
-    H --> I[Monitoring Dashboard]
-    B --> J[Immutable Audit Log]
-    E --> J
-    G --> J
+| Index | Organisational problem | Engineering response |
+| :---: | :--- | :--- |
+| `01` | Important actions cannot be traced | Structured audit trails and event histories |
+| `02` | Approvals depend on informal messages | Defined workflows, permissions, and escalation paths |
+| `03` | Finance and inventory records fail to reconcile | Integrated operational records and exception reporting |
+| `04` | Teams operate across disconnected tools | APIs, shared data models, and controlled integrations |
+| `05` | Management lacks operational visibility | Operational dashboards, reporting, and actionable alerts |
+| `06` | Access is broader than required | Identity, role, and least-privilege permission controls |
+| `07` | Incidents are hard to reconstruct | Evidence-aware logging and forensic readiness |
+| `08` | Repetitive work consumes staff capacity | Governed workflow and process automation |
+| `09` | Systems fail without clear recovery plans | Tested backups, monitoring, and resilience engineering |
 
-    style A fill:#1f6feb,stroke:#58a6ff,color:#fff
-    style D fill:#238636,stroke:#3fb950,color:#fff
-    style G fill:#da3633,stroke:#f85149,color:#fff
-    style I fill:#8957e5,stroke:#bc8cff,color:#fff
-    style J fill:#d29922,stroke:#e3b341,color:#fff
-```
+<br/>
 
-**Deployment:** Government identity systems • Executive reputation protection • Corporate fraud detection
+<img src="./assets/topline-02-solutions.svg" width="100%" alt="Part II: Selected Work and Solutions, sections 2.1 to 2.5" />
+
+## Selected work, initiatives, and solution areas
+
+Each initiative below reflects an active engineering area, product direction, or research focus. Exact maturity (`Concept`, `Research`, `Prototype`, `In Development`, or `Production`) is documented accurately inside each corresponding repository.
+
+<br/>
+
+<img src="./assets/solutions-blueprint.svg" width="100%" alt="Solution architecture connecting Enterprise Operations, Mop Marine Operations Suite, MedSynse, NAFDAS, and Forensics Research to a shared Governance and Evidence Spine" />
+
+<br/>
+
+<details open>
+<summary><strong><code>§2.1</code> Enterprise Operations &amp; Automation</strong> &nbsp;<code>[ACTIVE DELIVERY]</code></summary>
+
+<br/>
+
+Integrated operational software for environments where finance, inventory, sales, staff permissions, assets, and service delivery must stay reconciled.
+
+- Bakery and food-service POS and daily operations
+- Inventory, costing, purchasing, and procurement workflows
+- Hotel, restaurant, and hospitality management automation
+- Studio booking, scheduling, and service delivery systems
+- Asset registers, maintenance logs, and custom management dashboards
 
 </details>
 
 <details>
-<summary><h3><img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=opensourcehardware&logoColor=58a6ff" height="20" /> National Crime Index System</h3></summary>
+<summary><strong><code>§2.2</code> Mop Marine Operations Suite</strong> &nbsp;<code>[PLATFORM DIRECTION]</code></summary>
 
 <br/>
 
-> Centralized intelligence infrastructure enabling real-time crime tracking, inter-agency collaboration, and evidence-based investigation.
+Enterprise operations platform direction targeting oil and gas, maritime, mining, agriculture, and commodities operations.
 
-**Core Modules:**
-
-| Module | Capability |
-|--------|-----------|
-| <img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=apachekafka&logoColor=231F20" height="16" /> **Crime Data Ingestion** | Police reports • CCTV integrations • Citizen reporting • External intelligence feeds |
-| <img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=tensorflow&logoColor=FF6F00" height="16" /> **Intelligence Processing** | Pattern recognition • Crime clustering • Predictive hotspot analysis |
-| <img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=openbadges&logoColor=58a6ff" height="16" /> **Suspect Profiling** | Identity linkage (NIN, BVN, vehicles) • Behavioral profiling • Movement tracking |
-| <img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=files&logoColor=4285F4" height="16" /> **Case Management** | Case lifecycle tracking • Evidence attachment • Officer accountability logs |
-
-**Architecture:**
-
-```mermaid
-graph TD
-    A[Police Reports] --> E[Ingestion Gateway]
-    B[CCTV Systems] --> E
-    C[Citizen Apps] --> E
-    D[External Intel] --> E
-    E --> F[Validation Layer]
-    F --> G[Intelligence Engine]
-    G --> H[Pattern Analysis]
-    G --> I[Crime Clustering]
-    G --> J[Prediction Engine]
-    H --> K[Case Database]
-    I --> K
-    J --> K
-    K --> L[Case Management]
-    K --> M[Evidence Store]
-    L --> N[Officer UI]
-    M --> O[Audit Log]
-
-    style E fill:#1f6feb,stroke:#58a6ff,color:#fff
-    style G fill:#238636,stroke:#3fb950,color:#fff
-    style K fill:#8957e5,stroke:#bc8cff,color:#fff
-    style O fill:#d29922,stroke:#e3b341,color:#fff
-```
-
-**Deployment:** National law enforcement • Military intelligence • Border security systems
+- **Scope:** Inventory, procurement, finance, asset management, maintenance, HR, project control, and HSE workflows.
+- **Architectural emphasis:** Connected operational records, strict approval hierarchies, management reporting, and end-to-end traceability.
 
 </details>
 
 <details>
-<summary><h3><img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=stripe&logoColor=58a6ff" height="20" /> Financial Audit Engine</h3></summary>
+<summary><strong><code>§2.3</code> MedSynse</strong> &nbsp;<code>[INITIATIVE]</code></summary>
 
 <br/>
 
-> Real-time financial transparency through automated auditing, anomaly detection, and fraud prevention.
+Digital health platform initiative focused on expanding access to medical services through dependable digital workflows.
 
-**Core Modules:**
-
-| Module | Capability |
-|--------|-----------|
-| <img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=stripe&logoColor=635BFF" height="16" /> **Transaction Monitoring** | Real-time financial data ingestion • Irregular flow pattern detection |
-| <img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=sentry&logoColor=FB4226" height="16" /> **Anomaly Detection** | Rule-based + AI-assisted detection • Risk scoring for accounts |
-| <img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=paperlessngx&logoColor=4169E1" height="16" /> **Audit Log System** | Immutable transaction records • Time-sequenced logs • Regulatory compliance export |
-| <img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=pagerduty&logoColor=06AC38" height="16" /> **Alert & Response** | Real-time alerts • Escalation workflows • Incident tracking |
-
-**Architecture:**
-
-```mermaid
-graph LR
-    A[Banking Systems] --> D[Data Ingestion Bus]
-    B[ERP Systems] --> D
-    C[Payment Gateways] --> D
-    D --> E[Stream Processor]
-    E --> F[Rule Engine]
-    E --> G[ML Anomaly Engine]
-    F --> H[Risk Scoring]
-    G --> H
-    H --> I[Alert Manager]
-    I --> J[Incident Queue]
-    I --> K[Notifications]
-    J --> L[Audit Log - WORM]
-    L --> M[Reporting Dashboard]
-
-    style D fill:#1f6feb,stroke:#58a6ff,color:#fff
-    style H fill:#da3633,stroke:#f85149,color:#fff
-    style L fill:#d29922,stroke:#e3b341,color:#fff
-    style M fill:#8957e5,stroke:#bc8cff,color:#fff
-```
-
-**Deployment:** Banks • Enterprises • Government financial systems
+- **Architectural emphasis:** Clear patient and clinician interfaces, privacy-conscious data handling, and maintainable web and mobile architecture.
 
 </details>
 
 <details>
-<summary><h3><img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=zapier&logoColor=58a6ff" height="20" /> Enterprise Automation Engine</h3></summary>
+<summary><strong><code>§2.4</code> NAFDAS</strong> &nbsp;<code>[INITIATIVE]</code></summary>
 
 <br/>
 
-> Unified operational system for finance, inventory, staff control, and fraud detection — replacing fragmented manual processes with intelligent, monitored automation.
+Fire detection and alarm systems initiative centered on safety and physical-digital infrastructure.
 
-**Capabilities:** Financial operations automation • Inventory control systems • Staff management & access control • Cross-functional fraud detection
+- **Architectural emphasis:** Service reliability, telemetry monitoring, hardware-software integration, and clear incident response workflows.
 
 </details>
 
-<!-- ═══════════════════ THREAT MODELING ═════════════════════════════════════ -->
+<details>
+<summary><strong><code>§2.5</code> Digital Forensics, Intelligence &amp; Audit Research</strong> &nbsp;<code>[RESEARCH]</code></summary>
 
-<img src="./assets/neural-divider.svg" width="100%" alt="divider"/>
+<br/>
 
-## <img src="https://img.shields.io/badge/THREAT_MODELING-0d1117?style=flat-square&logo=hackaday&logoColor=58a6ff" height="28" alt="threats" /> &nbsp;Threat Modeling & Defensive Posture
+System architecture research covering identity and reputation risk analysis, structured incident and case management, financial auditability, anomaly detection, and evidence-aware records.
+
+- **Governance requirement:** High-responsibility domains require a defined legal basis, strict data governance, scoped access control, mandatory human review, documented limitations, and safeguards against false positives or misuse.
+
+</details>
+
+<br/>
+
+### Public repositories
+
+| Index | Repository | Area |
+| :---: | :--- | :--- |
+| `01` | [**`jackkalle/Knatsar-Antivirus`**](https://github.com/jackkalle/Knatsar-Antivirus) | Security engineering and endpoint detection |
+| `02` | [**`jackkalle/Barter-Knatsar`**](https://github.com/jackkalle/Barter-Knatsar) | Exchange and transactional platform engineering |
+| `03` | [**`jackkalle/tarian`**](https://github.com/jackkalle/tarian) | Systems tooling and defensive infrastructure |
+| `04` | [**`jackkalle/unicorn`**](https://github.com/jackkalle/unicorn) | Full-stack application engineering |
+
+<br/>
+
+<img src="./assets/topline-03-principles.svg" width="100%" alt="Part III: Engineering Principles, sections 3.1 to 3.8" />
+
+## Engineering principles
+
+Every system is evaluated past the demo stage by verifiable operational metrics: processing time, error rates, reconciliation gaps, service availability, control coverage, incident response time, and user adoption.
+
+<br/>
+
+<img src="./assets/principles-matrix.svg" width="100%" alt="Eight Engineering Principles: Accountability by Design, Security by Design, Least Privilege, Evidence Integrity, Automation with Control, Privacy and Data Ethics, Resilience and Maintainability, and Measurable Outcomes" />
+
+<br/>
+
+<img src="./assets/topline-04-approach.svg" width="100%" alt="Part IV: Delivery Methodology, sections 4.1 to 4.7" />
+
+## How projects are delivered
+
+<img src="./assets/delivery-flow.svg" width="100%" alt="Seven-stage governed project delivery flow from understanding the environment through continuous evidence-led improvement" />
+
+<br/>
+
+| Stage | Phase | Concrete focus |
+| :---: | :--- | :--- |
+| `01` | **Understand the operating environment** | Map stakeholders, objectives, live workflows, constraints, and existing tools. |
+| `02` | **Identify control gaps** | Surface manual handoffs, unclear ownership, access weaknesses, and data mismatches. |
+| `03` | **Define the architecture** | Lock system boundaries, data models, integrations, permissions, and deployment topology. |
+| `04` | **Engineer the solution** | Build the application, workflow automation, infrastructure, and operator interface. |
+| `05` | **Validate and secure** | Verify workflows, role boundaries, failure cases, data integrity, and security controls. |
+| `06` | **Deploy and observe** | Establish telemetry, backups, support routines, and handover documentation. |
+| `07` | **Improve continuously** | Guide iterations using operational evidence, user feedback, and measured outcomes. |
+
+<br/>
+
+<img src="./assets/topline-05-stack.svg" width="100%" alt="Part V: Working Technology Toolkit, sections 5.1 to 5.4" />
+
+## Working technology toolkit
+
+Tools are chosen per engagement based on system requirements, team capability, operating environment, and long-term maintenance cost.
+
+<br/>
+
+<img src="./assets/tech-ledger.svg" width="100%" alt="Working Technology Toolkit covering PHP, JavaScript, TypeScript, Python, SQL, Laravel, CodeIgniter, React, Vite, Node.js, Flutter, Tailwind CSS, WordPress, MySQL, PostgreSQL, Supabase, Neon, Prisma, REST APIs, Linux, Cloudflare, Cloud Hosting, Git, CI/CD, and Monitoring" />
+
+<br/>
+
+<details>
+<summary><strong><code>§5.5</code> Core areas of practice (11 disciplines)</strong></summary>
+
+<br/>
+
+`01` Systems architecture and solution design &nbsp;&middot;&nbsp; `02` Full-stack software engineering &nbsp;&middot;&nbsp; `03` Enterprise resource and operations systems &nbsp;&middot;&nbsp; `04` Business process automation &nbsp;&middot;&nbsp; `05` Cybersecurity and defensive engineering &nbsp;&middot;&nbsp; `06` Digital forensics and incident investigation &nbsp;&middot;&nbsp; `07` Data architecture and database engineering &nbsp;&middot;&nbsp; `08` API design and systems integration &nbsp;&middot;&nbsp; `09` Cloud, server, and deployment engineering &nbsp;&middot;&nbsp; `10` AI-assisted workflow engineering &nbsp;&middot;&nbsp; `11` Technical consulting and systems documentation
+
+</details>
+
+<br/>
+
+<img src="./assets/topline-06-roadmap.svg" width="100%" alt="Part VI: 2027 Direction and Sectors, sections 6.1 to 6.8" />
+
+## 2027 direction and operating sectors
+
+Across small businesses, enterprise operations, finance, healthcare, maritime logistics, education, public-interest institutions, and safety infrastructure, the five engineering questions stay constant: who is responsible, what is happening, can it be verified, is access controlled, and what happens when something fails?
+
+<br/>
+
+<img src="./assets/roadmap-2027.svg" width="100%" alt="Five Engineering Control Questions and Eight 2027 Focus Tracks" />
+
+<br/>
+
+### Beyond software engineering
+
+Active interest in technology education, coding, robotics, and practical technical mentorship, helping engineers understand how systems actually operate beneath the interface. Digital sovereignty requires local engineering capacity, clear governance, security discipline, and institutional readiness to operate and evolve critical infrastructure over time.
+
+<br/>
+
+<img src="./assets/topline-07-connect.svg" width="100%" alt="Part VII: Collaboration and Record, sections 7.1 to 7.3" />
+
+## Collaboration and direct channels
+
+Open to engineering conversations with organisations, founders, technical teams, and institutions solving fragmented operations, weak process visibility, repetitive manual work, or systems that are hard to secure and audit.
+
+| Channel | Endpoint | Scope |
+| :--- | :--- | :--- |
+| **Email** | [`work@kalle.llc`](mailto:work@kalle.llc) | Enterprise software, architecture, security, forensics, technical consulting |
+| **Website** | [`https://kalle.llc`](https://kalle.llc) | Kalle LLC governance, systems practice, and company overview |
+| **GitHub** | [`https://github.com/jackkalle`](https://github.com/jackkalle) | Public repositories, architecture specifications, and open tooling |
+| **Brand System** | [`BRAND.md`](./BRAND.md) | Locked monochrome design specification and [token manifest](./design/tokens.json) |
+
+<br/>
 
 <div align="center">
-
-| Attack Vector | Defensive Control |
-|:-------------|:-----------------|
-| <img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=owasp&logoColor=FF6347" height="16" /> **Data Injection / Poisoning** | Input validation + Schema enforcement |
-| <img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=keystone&logoColor=FFD700" height="16" /> **Privilege Escalation** | Zero-trust RBAC + MFA |
-| <img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=paperlessngx&logoColor=FF6B6B" height="16" /> **Log Tampering** | Append-only immutable logs (WORM) |
-| <img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=dependabot&logoColor=0366D6" height="16" /> **API Abuse & Scraping** | Rate limiting + API keys + Anomaly detection |
-| <img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=adguard&logoColor=68BC71" height="16" /> **Insider Threats** | Full audit trails on every action |
-
-</div>
-
-<details>
-<summary><b><img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=metasploit&logoColor=2596CD" height="16" /> STRIDE Analysis — RIAPS</b></summary>
-
-| Threat | Mitigation |
-|--------|-----------|
-| **Spoofing** — Identity impersonation | Multi-source verification |
-| **Tampering** — Data manipulation | Immutable logs |
-| **Repudiation** — Denial of actions | Full audit trails |
-| **Information Disclosure** — Data leaks | Encryption + RBAC |
-| **Denial of Service** — API flooding | Rate limiting |
-| **Elevation of Privilege** — Unauthorized access | Zero trust model |
-
-</details>
-
-<details>
-<summary><b><img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=hackthebox&logoColor=9FEF00" height="16" /> MITRE ATT&CK Mapping — Crime Index</b></summary>
-
-| Phase | Threat | Detection |
-|-------|--------|-----------|
-| Initial Access | Compromised reporting channel | Input validation |
-| Persistence | Malicious data injection | Anomaly detection |
-| Privilege Escalation | Insider misuse | RBAC enforcement |
-| Defense Evasion | Log tampering attempts | WORM logging |
-| Response | System compromise | Isolation + forensic review |
-
-</details>
-
-<!-- ════════════════════ TECH STACK ═════════════════════════════════════════ -->
-
-<img src="./assets/neural-divider.svg" width="100%" alt="divider"/>
-
-## <img src="https://img.shields.io/badge/TECHNOLOGY_ARSENAL-0d1117?style=flat-square&logo=stackoverflowteams&logoColor=58a6ff" height="28" alt="tech" /> &nbsp;Technology Arsenal
-
-<div align="center">
-
-**Languages & Frameworks**
-
-![Python](https://img.shields.io/badge/Python-0d1117?style=for-the-badge&logo=python&logoColor=3776AB)
-![JavaScript](https://img.shields.io/badge/JavaScript-0d1117?style=for-the-badge&logo=javascript&logoColor=F7DF1E)
-![TypeScript](https://img.shields.io/badge/TypeScript-0d1117?style=for-the-badge&logo=typescript&logoColor=3178C6)
-![Go](https://img.shields.io/badge/Go-0d1117?style=for-the-badge&logo=go&logoColor=00ADD8)
-![C](https://img.shields.io/badge/C-0d1117?style=for-the-badge&logo=c&logoColor=A8B9CC)
-![Dart](https://img.shields.io/badge/Dart-0d1117?style=for-the-badge&logo=dart&logoColor=0175C2)
-
-**Security & Forensics**
-
-![Kali Linux](https://img.shields.io/badge/Kali_Linux-0d1117?style=for-the-badge&logo=kalilinux&logoColor=557C94)
-![Wireshark](https://img.shields.io/badge/Wireshark-0d1117?style=for-the-badge&logo=wireshark&logoColor=1679A7)
-![YARA](https://img.shields.io/badge/YARA_Rules-0d1117?style=for-the-badge&logo=virustotal&logoColor=394EFF)
-![OWASP](https://img.shields.io/badge/OWASP-0d1117?style=for-the-badge&logo=owasp&logoColor=white)
-![Metasploit](https://img.shields.io/badge/Metasploit-0d1117?style=for-the-badge&logo=metasploit&logoColor=2596CD)
-![Splunk](https://img.shields.io/badge/Splunk-0d1117?style=for-the-badge&logo=splunk&logoColor=000000)
-
-**Infrastructure & Cloud**
-
-![Docker](https://img.shields.io/badge/Docker-0d1117?style=for-the-badge&logo=docker&logoColor=2496ED)
-![Kubernetes](https://img.shields.io/badge/Kubernetes-0d1117?style=for-the-badge&logo=kubernetes&logoColor=326CE5)
-![GCP](https://img.shields.io/badge/Google_Cloud-0d1117?style=for-the-badge&logo=googlecloud&logoColor=4285F4)
-![Firebase](https://img.shields.io/badge/Firebase-0d1117?style=for-the-badge&logo=firebase&logoColor=FFCA28)
-![Terraform](https://img.shields.io/badge/Terraform-0d1117?style=for-the-badge&logo=terraform&logoColor=844FBA)
-![Linux](https://img.shields.io/badge/Linux-0d1117?style=for-the-badge&logo=linux&logoColor=FCC624)
-![Nginx](https://img.shields.io/badge/Nginx-0d1117?style=for-the-badge&logo=nginx&logoColor=009639)
-
-**Databases & Data**
-
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-0d1117?style=for-the-badge&logo=postgresql&logoColor=4169E1)
-![Neo4j](https://img.shields.io/badge/Neo4j-0d1117?style=for-the-badge&logo=neo4j&logoColor=4581C3)
-![Redis](https://img.shields.io/badge/Redis-0d1117?style=for-the-badge&logo=redis&logoColor=DC382D)
-![MongoDB](https://img.shields.io/badge/MongoDB-0d1117?style=for-the-badge&logo=mongodb&logoColor=47A248)
-![Elasticsearch](https://img.shields.io/badge/Elasticsearch-0d1117?style=for-the-badge&logo=elasticsearch&logoColor=005571)
-![Apache Kafka](https://img.shields.io/badge/Kafka-0d1117?style=for-the-badge&logo=apachekafka&logoColor=231F20)
-
-</div>
-
-<!-- ════════════════════ GITHUB STATS ═══════════════════════════════════════ -->
-
-<img src="./assets/neural-divider.svg" width="100%" alt="divider"/>
-
-## <img src="https://img.shields.io/badge/GITHUB_ANALYTICS-0d1117?style=flat-square&logo=githubactions&logoColor=58a6ff" height="28" alt="analytics" /> &nbsp;GitHub Analytics
-
-<div align="center">
-
-<img width="49%" src="https://github-readme-stats.vercel.app/api?username=jackkalle&show_icons=true&theme=github_dark&hide_border=true&bg_color=0d1117&title_color=58a6ff&icon_color=1f6feb&text_color=8b949e&ring_color=1f6feb" />
-<img width="49%" src="https://github-readme-streak-stats.herokuapp.com/?user=jackkalle&theme=github-dark-blue&hide_border=true&background=0d1117&ring=1f6feb&fire=58a6ff&currStreakLabel=58a6ff&sideLabels=8b949e&dates=8b949e&currStreakNum=c9d1d9&sideNums=c9d1d9" />
-
-<br/><br/>
-
-<img width="40%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=jackkalle&layout=compact&theme=github_dark&hide_border=true&bg_color=0d1117&title_color=58a6ff&text_color=8b949e" />
-
-</div>
-
-<br/>
-
-<!-- ════════════════════ CONTRIBUTION GRAPH ═════════════════════════════════ -->
-
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=jackkalle&bg_color=0d1117&color=58a6ff&line=1f6feb&point=58a6ff&area=true&area_color=1f6feb&hide_border=true&custom_title=Contribution%20Timeline" width="100%"/>
-
-<!-- ════════════════════ PINNED REPOS ═══════════════════════════════════════ -->
-
-<img src="./assets/neural-divider.svg" width="100%" alt="divider"/>
-
-## <img src="https://img.shields.io/badge/FEATURED_REPOS-0d1117?style=flat-square&logo=gitbook&logoColor=58a6ff" height="28" alt="repos" /> &nbsp;Featured Repositories
-
-<div align="center">
-
-<a href="https://github.com/jackkalle/Knatsar-Antivirus">
-  <img width="49%" src="https://github-readme-stats.vercel.app/api/pin/?username=jackkalle&repo=Knatsar-Antivirus&theme=github_dark&hide_border=true&bg_color=0d1117&title_color=58a6ff&icon_color=1f6feb&text_color=8b949e" />
-</a>
-<a href="https://github.com/jackkalle/Barter-Knatsar">
-  <img width="49%" src="https://github-readme-stats.vercel.app/api/pin/?username=jackkalle&repo=Barter-Knatsar&theme=github_dark&hide_border=true&bg_color=0d1117&title_color=58a6ff&icon_color=1f6feb&text_color=8b949e" />
-</a>
-<a href="https://github.com/jackkalle/tarian">
-  <img width="49%" src="https://github-readme-stats.vercel.app/api/pin/?username=jackkalle&repo=tarian&theme=github_dark&hide_border=true&bg_color=0d1117&title_color=58a6ff&icon_color=1f6feb&text_color=8b949e" />
-</a>
-<a href="https://github.com/jackkalle/unicorn">
-  <img width="49%" src="https://github-readme-stats.vercel.app/api/pin/?username=jackkalle&repo=unicorn&theme=github_dark&hide_border=true&bg_color=0d1117&title_color=58a6ff&icon_color=1f6feb&text_color=8b949e" />
-</a>
-
-</div>
-
-<!-- ═══════════════════ CASE STUDIES ════════════════════════════════════════ -->
-
-<img src="./assets/neural-divider.svg" width="100%" alt="divider"/>
-
-## <img src="https://img.shields.io/badge/CASE_STUDIES-0d1117?style=flat-square&logo=readthedocs&logoColor=58a6ff" height="28" alt="cases" /> &nbsp;Case Studies
-
-<details>
-<summary><b><img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=openai&logoColor=58a6ff" height="16" /> RIAPS — Identity Compromise & Recovery</b></summary>
-<br/>
-
-| Phase | Detail |
-|-------|--------|
-| **Context** | High-profile executive experiences identity impersonation across financial and digital platforms |
-| **Problem** | Multiple fraudulent accounts • Reputation damage across digital channels • No unified tracing system |
-| **Solution** | RIAPS deployed to map identity graph, detect anomalies, flag impersonation nodes, and initiate forensic trace |
-| **Outcome** | ![RESOLVED](https://img.shields.io/badge/RESOLVED-238636?style=flat-square) Compromised clusters isolated • Fraudulent accounts flagged • Identity integrity restored • Monitoring activated |
-
-</details>
-
-<details>
-<summary><b><img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=opensourcehardware&logoColor=58a6ff" height="16" /> Crime Index — National Police Deployment</b></summary>
-<br/>
-
-| Phase | Detail |
-|-------|--------|
-| **Context** | Fragmented crime data across multiple police divisions with no central intelligence system |
-| **Problem** | Delayed investigations • Duplicate records • No cross-agency visibility |
-| **Solution** | Centralized Crime Index System with unified reporting gateway, intelligence engine, and accountability logs |
-| **Outcome** | ![RESOLVED](https://img.shields.io/badge/RESOLVED-238636?style=flat-square) Faster identification • Reduced duplication • Improved coordination • Data-driven policing established |
-
-</details>
-
-<details>
-<summary><b><img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=stripe&logoColor=58a6ff" height="16" /> Audit Engine — Bank Fraud Detection</b></summary>
-<br/>
-
-| Phase | Detail |
-|-------|--------|
-| **Context** | Financial institution experiences undetected internal fraud and transaction manipulation |
-| **Problem** | Hidden transaction anomalies • Weak audit trails • Delayed fraud detection |
-| **Solution** | Audit Engine deployed with real-time monitoring, anomaly detection, and immutable audit logs |
-| **Outcome** | ![RESOLVED](https://img.shields.io/badge/RESOLVED-238636?style=flat-square) Fraud patterns detected early • Financial leakage reduced • Audit compliance strengthened |
-
-</details>
-
-<!-- ════════════════════ FOOTER ═════════════════════════════════════════════ -->
-
-<img src="./assets/neural-divider.svg" width="100%" alt="divider"/>
-
-<div align="center">
-
-## <img src="https://img.shields.io/badge/VISION-0d1117?style=flat-square&logo=telescope&logoColor=58a6ff" height="28" alt="vision" />
-
-### *Building systems that enable digital sovereignty, strengthen institutional trust, and operate reliably under pressure.*
-
-<br/>
-
-[![Email](https://img.shields.io/badge/Let's_Connect-0d1117?style=for-the-badge&logo=gmail&logoColor=EA4335)](mailto:contact@kalle.llc)
-[![Website](https://img.shields.io/badge/Visit_kalle.llc-0d1117?style=for-the-badge&logo=safari&logoColor=58a6ff)](http://kalle.llc)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0d1117?style=for-the-badge&logo=linkedin&logoColor=0A66C2)](https://www.linkedin.com/in/jackson-kalle/)
-
-<br/>
-
-<!-- AI BRAIN CIRCUIT FOOTER ANIMATION -->
-<img src="./assets/ai-brain-circuit.svg" width="100%" alt="Neural Activity" />
-
-<!-- SNAKE ANIMATION -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jackkalle/jackkalle/output/github-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/jackkalle/jackkalle/output/github-snake.svg" />
-  <img alt="github-snake" src="https://raw.githubusercontent.com/jackkalle/jackkalle/output/github-snake-dark.svg" width="100%" />
-</picture>
-
-<br/><br/>
-
-<!-- FOOTER WAVE -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:161b22,100:1f6feb&height=120&section=footer" width="100%"/>
-
-<sub><img src="https://img.shields.io/badge/-0d1117?style=flat-square&logo=hackthebox&logoColor=9FEF00" height="12" /> Architected with precision by <b>Jackson Kalle</b> — Kalle Group Technology</sub>
-
+  <img src="./assets/footer-colophon.svg" width="100%" alt="Jackson Kalle Colophon: Engineering trust, accountability, and operational control" />
 </div>

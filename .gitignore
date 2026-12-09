@@ -1,0 +1,7 @@
+# Local reference documents
+index.html
+Jackson_Kalle_GitHub_Profile_2027.md
+
+# Python cache
+__pycache__/
+*.py[cod]

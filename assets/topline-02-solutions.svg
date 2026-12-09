@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 40" width="1200" height="40" role="img" aria-label="PART II — SELECTED WORK &amp; SOLUTIONS §2.1 – 2.5">
+  <defs>
+    <style>
+      @keyframes ruleScan_p2 {
+        0% { transform: translateX(0px); opacity: 0; }
+        12% { opacity: 0.85; }
+        88% { opacity: 0.85; }
+        100% { transform: translateX(705.0px); opacity: 0; }
+      }
+      .scan-p2 { animation: ruleScan_p2 9.5s cubic-bezier(0.16,0.84,0.32,1) infinite; }
+      @media (prefers-reduced-motion: reduce) {
+        .scan-p2 { animation: none !important; opacity: 0; }
+      }
+    </style>
+    <clipPath id="clip_p2">
+      <rect x="335.0" y="16" width="749.0" height="8"/>
+    </clipPath>
+  </defs>
+  <rect x="0.5" y="0.5" width="1199" height="39" rx="2" fill="#0A0A09" stroke="#1B1B19" stroke-width="1"/>
+  <g transform="translate(16.0,12.0) scale(0.6250)" fill="none" stroke="#73726D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></g>
+  <text x="40" y="23.5" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#73726D" letter-spacing="1.4">PART II — SELECTED WORK &amp; SOLUTIONS</text>
+  <line x1="335.0" y1="20" x2="1084.0" y2="20" stroke="#282826" stroke-width="1"/>
+  <g clip-path="url(#clip_p2)">
+    <rect x="335.0" y="19.25" width="44" height="1.5" fill="#F4F1E9" class="scan-p2"/>
+  </g>
+  <text x="1182" y="23.5" text-anchor="end" font-family="&#x27;SF Mono&#x27;, &#x27;Roboto Mono&#x27;, &#x27;IBM Plex Mono&#x27;, ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#73726D" letter-spacing="1.2">§2.1 – 2.5</text>
+</svg>
