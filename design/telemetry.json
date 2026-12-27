@@ -1,6 +1,6 @@
 {
   "username": "jackkalle",
-  "synced_wat": "2026-12-26 13:15 WAT",
+  "synced_wat": "2026-12-27 13:29 WAT",
   "source": "GITHUB GRAPHQL",
   "public_repos": 139,
   "original_repos": 9,
@@ -26,7 +26,6 @@
     }
   ],
   "activity_series": [
-    16,
     13,
     0,
     4,
@@ -49,7 +48,8 @@
     3,
     12,
     31,
-    7
+    8,
+    0
   ],
   "featured_repos": [
     {
